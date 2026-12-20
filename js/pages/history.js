@@ -56,7 +56,7 @@ const SENSOR_CONFIG = {
         decimals: 0
     },
 
-    turbidityRaw: {
+    turbidity: {
         label: "Turbidity",
         unit: "value",
         decimals: 0
@@ -107,6 +107,17 @@ function safeFormat(sensor, value, decimals) {
         Number(value),
         decimals
     );
+}
+
+// Turbidity is displayed as the raw sensor value.
+function safeFormatTurbidity(value) {
+    const number = toNumber(value);
+
+    if (number === null) {
+        return "—";
+    }
+
+    return formatNumber(number, 0);
 }
 
 // ============================================
@@ -168,9 +179,15 @@ function normalizeRecord(record) {
 
     const actualEC = toNumber(record.ec);
 
+    // EC = TDS / 0.65
     const ec = actualEC !== null
         ? actualEC
         : (tds !== null ? tds / 0.65 : null);
+
+    // Support both Firebase field names.
+    const turbidity = toNumber(
+        record.turbidity ?? record.turbidityRaw
+    );
 
     return {
         id: String(record.id ?? record.key ?? timestamp),
@@ -185,10 +202,9 @@ function normalizeRecord(record) {
 
         ecEstimated: actualEC === null && tds !== null,
 
-        // Preserve the source measurement value for historical display.
-        turbidityRaw: toNumber(record.turbidityRaw),
-
-        turbidity: toNumber(record.turbidity)
+        // One canonical Turbidity value.
+        turbidity,
+        turbidityRaw: turbidity
     };
 }
 
@@ -341,8 +357,10 @@ async function loadHistory() {
 // ============================================
 
 function recordHasSensorValue(record, sensor) {
-    if (sensor === "turbidityRaw") {
-        return record.turbidityRaw !== null || record.turbidity !== null;
+    if (sensor === "turbidity") {
+        return toNumber(
+            record.turbidity ?? record.turbidityRaw
+        ) !== null;
     }
 
     if (sensor === "ec") {
@@ -440,7 +458,9 @@ function renderHistoryTable() {
             </td>
 
             <td>
-                ${safeFormat("turbidityRaw", record.turbidity ?? record.turbidityRaw, record.turbidity !== null ? 2 : 0)}
+                ${safeFormatTurbidity(
+                    record.turbidity ?? record.turbidityRaw
+                )}
             </td>
 
             <td>
@@ -515,9 +535,9 @@ function showMeasurementDetails(record) {
                 : `${safeFormat("ec", record.ec, 0)} ${record.ecEstimated ? "(estimated)" : ""}`,
 
         historyDetailTurbidity:
-            (record.turbidity ?? record.turbidityRaw) === null
-                ? "—"
-                : safeFormat("turbidityRaw", record.turbidity ?? record.turbidityRaw, record.turbidity !== null ? 2 : 0)
+            safeFormatTurbidity(
+                record.turbidity ?? record.turbidityRaw
+            )
     };
 
     Object.entries(details).forEach(([id, value]) => {
