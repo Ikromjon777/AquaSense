@@ -1,0 +1,19 @@
+AquaSense — EC qiymatini ESP32 qurilmasidan uzatish
+
+Sayt endi EC ni brauzerda TDS dan hisoblamaydi. EC uchun Firebase `sensors/latest` yozuvida `ec` (yoki `ec_uScm`) qiymati bo‘lishi kerak. Tarixiy `measurements` yozuvlariga ham ec maydonini qo‘shing.
+
+TDS analog sensor moduli ko‘pincha TDS ko‘rsatkichini beradi; EC alohida elektrod bilan o‘lchanmasa, firmware modulning kalibrlangan o‘lchovidan EC ni hisoblab, ESP32 ning o‘zi Firebase ga yuborishi mumkin. Bu mustaqil EC probasi o‘lchovi emas, qurilma hisoblagan qiymat. Kalibrlash koeffitsiyentini laboratoriya/kalibrator bilan aniqlang. Datasetda EC≈TDS/0.65 ishlatilgan bo‘lsa, tajriba uchun ayni koeffitsiyentni firmware’da qo‘llash mumkin, lekin uni universal fizik konstant deb qabul qilmang.
+
+Arduino firmware’da, TDS ni hisoblaganingizdan keyin:
+
+    float ec_uScm = tds_ppm / 0.65f; // dataset bilan mos taxminiy conversion; kalibrlash kerak
+
+Firebase latest payload ichiga quyidagini kiriting:
+
+    json.set("ec", ec_uScm);
+
+Va measurements tarixiy yozuvini saqlaganda ham:
+
+    measurement.set("ec", ec_uScm);
+
+Agar firmware boshqa kalibrlangan EC hisoblash usulidan foydalansa, shu qiymatni `ec` ga yozing. Sayt `ec` maydonini qurilmadan kelgan qiymat sifatida ko‘rsatadi. Firebase’dagi eski yozuvlarda EC yo‘q bo‘lsa, ular bo‘sh qoladi; yangi firmware qiymat yuborgach, yangilanadi.

@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="AquaSense - Intelligent real-time water quality monitoring and analytics platform."
+    >
+
+    <meta name="theme-color" content="#0f172a">
+
+    <meta name="author" content="AquaSense">
+
+    <title>AquaSense | Water Quality Monitoring</title>
+
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(14, 165, 233, 0.16),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(16, 185, 129, 0.12),
+                    transparent 35%
+                ),
+                #0f172a;
+            color: #f8fafc;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        .loading-container {
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+            background: linear-gradient(
+                135deg,
+                #0ea5e9,
+                #10b981
+            );
+            box-shadow: 0 12px 40px rgba(14, 165, 233, 0.25);
+        }
+
+        .logo svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 750;
+            letter-spacing: -1px;
+        }
+
+        .brand-description {
+            margin-bottom: 32px;
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .loading-track {
+            width: 100%;
+            height: 5px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #1e293b;
+        }
+
+        .loading-progress {
+            width: 40%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(
+                90deg,
+                #0ea5e9,
+                #10b981
+            );
+            animation: loading 1.3s ease-in-out infinite;
+        }
+
+        .loading-text {
+            margin-top: 16px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .fallback-link {
+            display: inline-block;
+            margin-top: 28px;
+            color: #38bdf8;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .fallback-link:hover {
+            color: #7dd3fc;
+            text-decoration: underline;
+        }
+
+        @keyframes loading {
+            0% {
+                transform: translateX(-110%);
+            }
+
+            100% {
+                transform: translateX(260%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .loading-progress {
+                animation: none;
+                width: 100%;
+            }
+        }
+    </style>
+
+    <script>
+        (function () {
+            const dashboardUrl = "./pages/overview.html";
+
+            window.location.replace(dashboardUrl);
+        })();
+    </script>
+</head>
+
+<body>
+    <main class="loading-container">
+
+        <div class="logo" aria-hidden="true">
+            <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path
+                    d="M24 4C24 4 9 21 9 30C9 38.284 15.716 45 24 45C32.284 45 39 38.284 39 30C39 21 24 4 24 4Z"
+                    fill="white"
+                    fill-opacity="0.95"
+                />
+
+                <path
+                    d="M16 30C16 34.418 19.582 38 24 38"
+                    stroke="#0EA5E9"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                />
+            </svg>
+        </div>
+
+        <h1>AquaSense</h1>
+
+        <p class="brand-description">
+            Intelligent Water Quality Monitoring Platform
+            <br>
+            Real-time monitoring. Smart analytics. Better decisions.
+        </p>
+
+        <div class="loading-track">
+            <div class="loading-progress"></div>
+        </div>
+
+        <p class="loading-text">
+            Opening your dashboard...
+        </p>
+
+        <a
+            class="fallback-link"
+            href="./pages/overview.html"
+        >
+            Open dashboard manually
+        </a>
+
+    </main>
+</body>
+</html>
