@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="AquaSense Water Quality - Monitor water parameters and view preliminary water quality screening results."
+    >
+
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Water Quality | AquaSense</title>
+
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/ai-lab.css">
+
+    <style>
+        /* =====================================
+           WATER QUALITY PAGE
+        ===================================== */
+        .lm-eyebrow {
+            display: inline-block;
+            color: #18c9df;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+            margin-bottom: 9px;
+        }
+        .water-quality-page {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .water-quality-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .water-quality-heading h1 {
+            margin-bottom: 8px;
+        }
+
+        .water-quality-heading p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .water-quality-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* OVERALL ASSESSMENT */
+
+        .quality-assessment-card {
+            padding: 25px;
+            border: 1px solid var(--card-border);
+            border-radius: 17px;
+            background: var(--card-bg);
+        }
+
+        .quality-assessment-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quality-assessment-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: rgba(14, 165, 233, 0.12);
+            color: #0ea5e9;
+        }
+
+        .quality-assessment-header h2 {
+            margin-bottom: 5px;
+            color: var(--text-primary);
+            font-size: 17px;
+        }
+
+        .quality-assessment-header p {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .quality-result {
+            padding: 20px;
+            border: 1px solid var(--card-border);
+            border-radius: 13px;
+            background: var(--bg-secondary);
+        }
+
+        .quality-result h3 {
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 20px;
+        }
+
+        .quality-result p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .quality-result[data-status="good"] {
+            border-color: rgba(16, 185, 129, 0.35);
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .quality-result[data-status="warning"] {
+            border-color: rgba(245, 158, 11, 0.35);
+            background: rgba(245, 158, 11, 0.06);
+        }
+
+        .quality-result[data-status="danger"] {
+            border-color: rgba(239, 68, 68, 0.35);
+            background: rgba(239, 68, 68, 0.06);
+        }
+
+        .quality-result[data-status="unknown"] {
+            border-color: var(--card-border);
+            background: var(--bg-secondary);
+        }
+
+        .quality-assessment-time {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        /* SENSOR GRID */
+
+        .quality-section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .quality-section-heading h2 {
+            margin-bottom: 5px;
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+
+        .quality-section-heading p {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .quality-sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .quality-sensor-card {
+            padding: 20px;
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            background: var(--card-bg);
+        }
+
+        .quality-sensor-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .quality-sensor-card-header span {
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .quality-sensor-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: var(--bg-secondary);
+            color: #0ea5e9;
+        }
+
+        .quality-sensor-value {
+            color: var(--text-primary);
+            font-size: 27px;
+            font-weight: 750;
+            letter-spacing: -0.7px;
+        }
+
+        .quality-sensor-unit {
+            margin-left: 5px;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .quality-sensor-description {
+            margin-top: 10px;
+            color: var(--text-muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* PARAMETER CARDS */
+
+        .quality-parameter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .quality-parameter-card {
+            padding: 22px;
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            background: var(--card-bg);
+        }
+
+        .quality-parameter-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+
+        .quality-parameter-header h3 {
+            margin-bottom: 6px;
+            color: var(--text-primary);
+            font-size: 15px;
+        }
+
+        .quality-parameter-header p {
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .quality-parameter-value {
+            margin-bottom: 13px;
+            color: var(--text-primary);
+            font-size: 25px;
+            font-weight: 750;
+        }
+
+        .quality-parameter-result {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .quality-parameter-result.good {
+            background: rgba(16, 185, 129, 0.10);
+            color: #10b981;
+        }
+
+        .quality-parameter-result.warning {
+            background: rgba(245, 158, 11, 0.10);
+            color: #d97706;
+        }
+
+        .quality-parameter-result.danger {
+            background: rgba(239, 68, 68, 0.10);
+            color: #ef4444;
+        }
+
+        .quality-parameter-result.unknown {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+        }
+
+        /* INFORMATION */
+
+        .quality-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .quality-info-card {
+            padding: 19px;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            background: var(--card-bg);
+        }
+
+        .quality-info-card h3 {
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .quality-info-card p {
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* WARNING */
+
+        .quality-warning {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 18px;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 13px;
+            background: rgba(245, 158, 11, 0.06);
+        }
+
+        .quality-warning-icon {
+            flex-shrink: 0;
+            color: #d97706;
+        }
+
+        .quality-warning h3 {
+            margin-bottom: 6px;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        .quality-warning p {
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* DEVICE INFORMATION */
+
+        .quality-device-info {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .quality-device-item {
+            padding: 17px;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            background: var(--card-bg);
+        }
+
+        .quality-device-item span {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .quality-device-item strong {
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .quality-sensor-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .quality-info-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 750px) {
+            .quality-parameter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quality-device-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .quality-sensor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quality-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quality-assessment-card {
+                padding: 16px;
+            }
+
+            .quality-sensor-card,
+            .quality-parameter-card {
+                padding: 16px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/premium-refresh.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar injected by sidebar.js -->
+
+        <main class="main-content">
+
+            <!-- Header injected by header.js -->
+
+            <div class="page-container">
+
+                <section class="page-content water-quality-page">
+
+                    <!-- PAGE HEADING -->
+
+                    <div class="water-quality-heading">
+
+                        <div>
+                            <span class="lm-eyebrow">
+                                AQUASENSE / WATER QUALITY
+                            </span>
+
+                            <h1>Water Quality Assessment</h1>
+
+                            <p>
+                                Monitor important water parameters and
+                                evaluate preliminary screening results
+                                using real-time sensor measurements.
+                            </p>
+                        </div>
+
+                        <div class="water-quality-actions">
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                id="refreshPotability"
+                            >
+                                Refresh Data
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                id="exportPotabilityReport"
+                            >
+                                Export Report
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AQUASENSE AI LABORATORY: added without removing the existing assessment modules -->
+                    <section class="as-lab" id="aiLaboratory">
+                        <div class="as-lab-hero">
+                            <div class="as-lab-hero-copy">
+                                <span class="as-eyebrow">AQUASENSE INTELLIGENCE / MODEL LAB</span>
+                                <h2 data-i18n="labTitle">AI Water Quality Laboratory</h2>
+                                <p data-i18n="labIntro">Train, evaluate and compare classification models using the integrated water-quality dataset before assessing a new sample.</p>
+                                <div class="as-lab-chips">
+                                    <span><i></i><b id="labDatasetRows">10,000</b> <span data-i18n="records">records</span></span>
+                                    <span>8 <span data-i18n="inputFeatures">input parameters</span></span>
+                                    <span>3 <span data-i18n="algorithms">algorithms</span></span>
+                                </div>
+                            </div>
+                            <div class="as-lab-hero-mark" aria-hidden="true">
+                                <div class="as-orbit orbit-one"></div><div class="as-orbit orbit-two"></div>
+                                <div class="as-lab-mark-core">AI</div>
+                            </div>
+                        </div>
+
+                        <div class="as-lab-section-head">
+                            <div><span class="as-step">01</span><div><h3 data-i18n="datasetTitle">Dataset & model validation</h3><p data-i18n="datasetDesc">A transparent overview of the data used to develop the classifiers.</p></div></div>
+                            <span class="as-live-status" id="labApiStatus"><i></i><span data-i18n="connecting">Connecting to AI service</span></span>
+                        </div>
+
+                        <div class="as-dataset-grid">
+                            <article class="as-stat-card"><span data-i18n="totalRecords">Total observations</span><strong id="labTotalRows">—</strong><small data-i18n="datasetRowsNote">Rows in supplied dataset</small></article>
+                            <article class="as-stat-card"><span data-i18n="inputVariables">Input variables</span><strong id="labFeatureCount">—</strong><small data-i18n="predictorVariables">Predictor parameters</small></article>
+                            <article class="as-stat-card"><span data-i18n="potableSamples">Potable samples</span><strong id="labPotableCount">—</strong><small id="labPotableShare">—</small></article>
+                            <article class="as-stat-card"><span data-i18n="nonPotableSamples">Non-potable samples</span><strong id="labNonPotableCount">—</strong><small id="labNonPotableShare">—</small></article>
+                        </div>
+
+                        <div class="as-dataset-detail">
+                            <div class="as-panel-title"><div><h4 data-i18n="datasetProfile">Dataset profile</h4><p data-i18n="datasetProfileDesc">Distribution of target classes and parameter coverage.</p></div><span class="as-tag">CSV · <span id="labDatasetDimensions">10,000 × 9</span></span></div>
+                            <div class="as-class-bar"><span id="labClassPotable"></span><span id="labClassUnsafe"></span></div>
+                            <div class="as-class-legend"><span><i class="dot-safe"></i><b data-i18n="potable">Potable</b> <strong id="labPotableLegend">—</strong></span><span><i class="dot-unsafe"></i><b data-i18n="notPotable">Not potable</b> <strong id="labUnsafeLegend">—</strong></span><span class="as-missing" id="labMissingInfo">—</span></div>
+                            <div class="as-feature-table-wrap"><table class="as-feature-table"><thead><tr><th data-i18n="parameter">Parameter</th><th data-i18n="mean">Mean</th><th data-i18n="median">Median</th><th data-i18n="minimum">Minimum</th><th data-i18n="maximum">Maximum</th><th data-i18n="stdDeviation">Std. deviation</th></tr></thead><tbody id="labFeatureStats"><tr><td colspan="6">Loading dataset statistics…</td></tr></tbody></table></div>
+                        </div>
+
+                        <div class="as-lab-section-head as-model-head">
+                            <div><span class="as-step">02</span><div><h3 data-i18n="modelTitle">Model training & comparison</h3><p data-i18n="modelDesc">Select any combination of up to eight predictors. All three models use the same stratified hold-out test set.</p></div></div>
+                            <button class="as-primary-btn" id="labTrainBtn"><span>↻</span><span data-i18n="trainModels">Train all models</span></button>
+                        </div>
+                        <div class="as-training-layout">
+                            <div class="as-panel as-feature-picker">
+                                <div class="as-panel-title"><div><h4 data-i18n="chooseParameters">Choose input parameters</h4><p data-i18n="chooseUpToEight">Choose 1–8 variables for this experiment.</p></div><div class="as-feature-actions"><button type="button" id="labSelectAll">Select all</button><button type="button" id="labClearSelection">Clear</button><span class="as-count-pill"><b id="labSelectedCount">8</b>/8</span></div></div>
+                                <div class="as-feature-options" id="labFeatureOptions"></div>
+                                <div class="as-validation-note"><span>ⓘ</span><span data-i18n="splitNote">Evaluation protocol: stratified 80% training / 20% testing, fixed random seed (42).</span></div>
+                                <p class="as-lab-message" id="labTrainMessage" role="status"></p>
+                            </div>
+                            <div class="as-panel as-metrics-panel">
+                                <div class="as-panel-title"><div><h4 data-i18n="performanceTitle">Held-out test performance</h4><p data-i18n="performanceDesc">Metrics are calculated from predictions on unseen test observations.</p></div><span class="as-tag" id="labSplitTag">80 / 20</span></div>
+                                <div class="as-model-results" id="labModelResults">
+                                    <div class="as-model-placeholder"><span>◌</span><p data-i18n="trainToSee">Train the models to display comparative results.</p></div>
+                                </div>
+                                <p class="as-metric-footnote" data-i18n="metricFootnote">Accuracy, precision, recall, F1-score and ROC-AUC are reported as percentages. Results depend on the selected predictors and dataset split.</p>
+                            </div>
+                        </div>
+
+                        <div class="as-lab-section-head as-predict-head">
+                            <div><span class="as-step">03</span><div><h3 data-i18n="assessmentTitle">Assess a water sample</h3><p data-i18n="assessmentDesc">Use manual measurements or import the latest available readings from the connected ESP32 device.</p></div></div>
+                        </div>
+                        <div class="as-panel as-predict-panel">
+                            <div class="as-predict-toolbar">
+                                <div class="as-source-switch" role="group" aria-label="Measurement source">
+                                    <button type="button" class="active" data-source="manual" id="labManualMode">✎ <span data-i18n="manualEntry">Manual entry</span></button>
+                                    <button type="button" data-source="device" id="labDeviceMode">⌁ <span data-i18n="deviceEntry">ESP32 device</span></button>
+                                </div>
+                                <span class="as-device-note" id="labDeviceStatus" data-i18n="manualHint">Enter measured values for the selected parameters.</span>
+                            </div>
+                            <div class="as-input-grid" id="labInputGrid"></div>
+                            <div class="as-predict-actions">
+                                <label class="as-model-select-label"><span data-i18n="predictionModel">Prediction model</span><select id="labModelSelect" aria-describedby="labModelSelectHelp"><option value="xgboost">XGBoost</option><option value="decision_tree">Decision Tree</option><option value="neural_network">Neural Network</option></select><small id="labModelSelectHelp" data-i18n="modelSelectionHelp">Choose which trained classifier evaluates this sample.</small></label>
+                                <button class="as-primary-btn as-predict-btn" id="labPredictBtn"><span>✦</span><span data-i18n="analyzeSample">Analyze sample</span></button>
+                            </div>
+                            <p class="as-lab-message" id="labPredictMessage" role="status"></p>
+                            <div class="as-prediction-result" id="labPredictionResult" hidden>
+                                <div class="as-result-symbol" id="labResultSymbol">✓</div>
+                                <div class="as-result-copy"><span class="as-result-overline" data-i18n="modelAssessment">MODEL ASSESSMENT</span><h3 id="labResultLabel">—</h3><p id="labResultDetail">—</p></div>
+                                <div class="as-result-confidence"><strong id="labResultConfidence">—</strong><span data-i18n="modelConfidence">Model confidence</span></div>
+                            </div>
+                        </div>
+                        <div class="as-science-note"><strong data-i18n="interpretationTitle">Scientific interpretation</strong><p data-i18n="interpretationText">The classifier estimates the class represented in the supplied dataset. A model prediction or confidence score is not a regulatory certification of drinking-water safety. Confirm critical results using validated laboratory methods and applicable drinking-water standards.</p></div>
+                    </section>
+
+                                        <!-- LIVE SENSOR VALUES -->
+
+                    <section>
+
+                        <div class="quality-section-heading">
+
+                            <div>
+                                <h2>Current Water Parameters</h2>
+
+                                <p>
+                                    Latest values received from the ESP32 device.
+                                </p>
+                            </div>
+
+                            <span class="live-indicator">
+                                <span class="live-indicator-dot"></span>
+                                Live Data
+                            </span>
+
+                        </div>
+
+                        <div class="quality-sensor-grid">
+
+                            <!-- TEMPERATURE -->
+
+                            <article class="quality-sensor-card">
+
+                                <div class="quality-sensor-card-header">
+
+                                    <span>Temperature</span>
+
+                                    <div class="quality-sensor-icon">
+                                        <svg
+                                            width="19"
+                                            height="19"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="M14 14.76V5a3 3 0 0 0-6 0v9.76a5 5 0 1 0 6 0Z"></path>
+                                        </svg>
+                                    </div>
+
+                                </div>
+
+                                <div>
+                                    <strong
+                                        class="quality-sensor-value"
+                                        id="potabilityTemperature"
+                                    >
+                                        —
+                                    </strong>
+
+                                    <span class="quality-sensor-unit">
+                                        °C
+                                    </span>
+                                </div>
+
+                                <p class="quality-sensor-description">
+                                    Water temperature measured by DS18B20.
+                                </p>
+
+                            </article>
+
+                            <!-- TDS -->
+
+                            <article class="quality-sensor-card">
+
+                                <div class="quality-sensor-card-header">
+
+                                    <span>Total Dissolved Solids</span>
+
+                                    <div class="quality-sensor-icon">
+                                        <svg
+                                            width="19"
+                                            height="19"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="M12 3C12 3 5 11 5 15a7 7 0 0 0 14 0c0-4-7-12-7-12Z"></path>
+                                        </svg>
+                                    </div>
+
+                                </div>
+
+                                <div>
+                                    <strong
+                                        class="quality-sensor-value"
+                                        id="potabilityTDS"
+                                    >
+                                        —
+                                    </strong>
+
+                                    <span class="quality-sensor-unit">
+                                        ppm
+                                    </span>
+                                </div>
+
+                                <p class="quality-sensor-description">
+                                    Estimated dissolved solids concentration.
+                                </p>
+
+                            </article>
+
+                            <!-- EC -->
+
+                            <article class="quality-sensor-card">
+
+                                <div class="quality-sensor-card-header">
+
+                                    <span>Electrical Conductivity</span>
+
+                                    <div class="quality-sensor-icon">
+                                        <svg
+                                            width="19"
+                                            height="19"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="M4 12h16"></path>
+                                            <path d="m8 7 4 5-4 5"></path>
+                                            <path d="m16 7-4 5 4 5"></path>
+                                        </svg>
+                                    </div>
+
+                                </div>
+
+                                <div>
+                                    <strong
+                                        class="quality-sensor-value"
+                                        id="potabilityEC"
+                                    >
+                                        —
+                                    </strong>
+
+                                    <span class="quality-sensor-unit">
+                                        µS/cm
+                                    </span>
+                                </div>
+
+                                <p class="quality-sensor-description">
+                                    Conductivity value, when independently
+                                    measured or validly calculated.
+                                </p>
+
+                            </article>
+
+                            <!-- TURBIDITY -->
+
+                            <article class="quality-sensor-card">
+
+                                <div class="quality-sensor-card-header">
+
+                                    <span>Turbidity</span>
+
+                                    <div class="quality-sensor-icon">
+                                        <svg
+                                            width="19"
+                                            height="19"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="M3 12h18"></path>
+                                            <path d="M5 7h14"></path>
+                                            <path d="M7 17h10"></path>
+                                            <path d="M12 3v18"></path>
+                                        </svg>
+                                    </div>
+
+                                </div>
+
+                                <div>
+                                    <strong
+                                        class="quality-sensor-value"
+                                        id="potabilityTurbidity"
+                                    >
+                                        —
+                                    </strong>
+
+                                    <span class="quality-sensor-unit">
+                                        sensor value
+                                    </span>
+                                </div>
+
+                                <p class="quality-sensor-description">
+                                    Turbidity sensor measurement.
+                                </p>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <!-- PARAMETER EXPLANATIONS -->
+
+                    <section>
+
+                        <div class="quality-section-heading">
+
+                            <div>
+                                <h2>Understanding Water Parameters</h2>
+
+                                <p>
+                                    What each sensor measures and why
+                                    the measurement matters.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="quality-info-grid">
+
+                            <article class="quality-info-card">
+
+                                <h3>Temperature</h3>
+
+                                <p>
+                                    Measures the temperature of water.
+                                    Temperature can affect chemical reactions
+                                    and the behavior of dissolved substances.
+                                </p>
+
+                            </article>
+
+                            <article class="quality-info-card">
+
+                                <h3>TDS</h3>
+
+                                <p>
+                                    Estimates the concentration of dissolved
+                                    substances in water. It does not identify
+                                    individual chemicals or contaminants.
+                                </p>
+
+                            </article>
+
+                            <article class="quality-info-card">
+
+                                <h3>Turbidity</h3>
+
+                                <p>
+                                    Measures how cloudy water is because of
+                                    suspended particles. It does not directly
+                                    measure microorganisms.
+                                </p>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <!-- DEVICE INFORMATION -->
+
+                    <section>
+
+                        <div class="quality-section-heading">
+
+                            <div>
+                                <h2>Measurement Information</h2>
+
+                                <p>
+                                    Device and data synchronization details.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="quality-device-info">
+
+                            <article class="quality-device-item">
+                                <span>Monitoring Device</span>
+
+                                <strong id="potabilityDeviceId">
+                                    ESP32_AQUASENSE
+                                </strong>
+                            </article>
+
+                            <article class="quality-device-item">
+                                <span>Last Measurement</span>
+
+                                <strong id="potabilityLastUpdate">
+                                    —
+                                </strong>
+                            </article>
+
+                            <article class="quality-device-item">
+                                <span>Data Source</span>
+
+                                <strong>Firebase Realtime Database</strong>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <!-- SCIENTIFIC WARNING -->
+
+                    <div
+                        class="quality-warning"
+                        id="potabilityWarning"
+                    >
+
+                        <div class="quality-warning-icon">
+
+                            <svg
+                                width="23"
+                                height="23"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M10.3 3.9 2.7 17.1A2 2 0 0 0 4.4 20h15.2a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>
+                                <path d="M12 9v4"></path>
+                                <path d="M12 17h.01"></path>
+                            </svg>
+
+                        </div>
+
+                        <div>
+                            <h3>Important Water Safety Notice</h3>
+
+                            <p>
+                                This platform provides preliminary screening
+                                based on the available sensor measurements.
+                                TDS and turbidity values alone cannot establish
+                                that water is safe to drink. A complete
+                                assessment requires appropriate chemical,
+                                physical and microbiological laboratory tests.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- FOOTER -->
+
+                    <footer class="aquasense-footer" role="contentinfo">
+  <span class="footer-copy">© <span class="footer-year">2026</span> AquaSense</span>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <span class="footer-tagline" data-i18n="Intelligent Water Quality Monitoring">Intelligent Water Quality Monitoring</span>
+</footer>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    
+
+    <!-- SHARED COMPONENTS -->
+
+    <script type="module" src="../js/components/sidebar.js"></script>
+    <script type="module" src="../js/components/header.js"></script>
+
+    <!-- WATER QUALITY PAGE -->
+
+    <script type="module" src="../js/pages/potability.js"></script>
+    <script type="module" src="../js/pages/ai-lab.js"></script>
+
+    <script src="../js/i18n.js"></script>
+</body>
+</html>

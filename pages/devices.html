@@ -1,0 +1,848 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AquaSense - ESP32 Device Management and Sensor Monitoring">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Device Management | AquaSense</title>
+
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .devices-page {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .devices-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .devices-heading h1 {
+            margin-bottom: 8px;
+        }
+
+        .devices-heading p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .devices-heading-badge {
+            padding: 8px 13px;
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            border-radius: 30px;
+            background: rgba(14, 165, 233, 0.08);
+            color: #0ea5e9;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* Summary */
+
+        .device-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .device-summary-card {
+            padding: 20px;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            background: var(--card-bg);
+        }
+
+        .device-summary-card span {
+            display: block;
+            margin-bottom: 11px;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .device-summary-card strong {
+            color: var(--text-primary);
+            font-size: 27px;
+            font-weight: 750;
+        }
+
+        .device-summary-card small {
+            display: block;
+            margin-top: 7px;
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+
+        /* Section heading */
+
+        .device-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .device-section-heading h2 {
+            margin-bottom: 5px;
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+
+        .device-section-heading p {
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Device container */
+
+        .devices-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .device-card {
+            padding: 21px;
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            background: var(--card-bg);
+        }
+
+        .device-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 19px;
+        }
+
+        .device-card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .device-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: rgba(14, 165, 233, 0.10);
+            color: #0ea5e9;
+        }
+
+        .device-card-title h3 {
+            margin-bottom: 5px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .device-card-title p {
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+
+        .device-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 9px;
+            border-radius: 20px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .device-status::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+
+        .device-status.online {
+            background: rgba(16, 185, 129, 0.10);
+            color: #10b981;
+        }
+
+        .device-status.online::before {
+            background: #10b981;
+        }
+
+        .device-status.offline {
+            background: rgba(239, 68, 68, 0.10);
+            color: #ef4444;
+        }
+
+        .device-status.offline::before {
+            background: #ef4444;
+        }
+
+        .device-status.connecting {
+            background: rgba(245, 158, 11, 0.10);
+            color: #d97706;
+        }
+
+        .device-status.connecting::before {
+            background: #d97706;
+        }
+
+        .device-card-info {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .device-info-item {
+            padding: 12px;
+            border-radius: 9px;
+            background: var(--bg-secondary);
+        }
+
+        .device-info-item span {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+
+        .device-info-item strong {
+            color: var(--text-primary);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .device-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            padding-top: 15px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .device-card-actions button {
+            min-height: 36px;
+        }
+
+        /* Empty state */
+
+        .devices-empty {
+            grid-column: 1 / -1;
+            padding: 35px 20px;
+            border: 1px dashed var(--card-border);
+            border-radius: 14px;
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* Modals */
+
+        .device-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(2, 6, 23, 0.65);
+            backdrop-filter: blur(5px);
+        }
+
+        .device-modal.active {
+            display: flex;
+        }
+
+        .device-modal-content {
+            width: 100%;
+            max-width: 530px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            background: var(--card-bg);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .device-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .device-modal-header h2 {
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+
+        .device-modal-close {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--card-border);
+            border-radius: 9px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 19px;
+        }
+
+        .device-modal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .device-modal-field {
+            padding: 13px;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+        }
+
+        .device-modal-field span {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+
+        .device-modal-field strong {
+            color: var(--text-primary);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Settings form */
+
+        .device-settings-form {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .device-settings-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .device-settings-field label {
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .device-settings-field input {
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 12px;
+            border: 1px solid var(--card-border);
+            border-radius: 9px;
+            outline: none;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font: inherit;
+            font-size: 12px;
+        }
+
+        .device-settings-field input:focus {
+            border-color: #0ea5e9;
+        }
+
+        .device-settings-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .device-settings-actions button {
+            min-height: 40px;
+        }
+
+        .device-settings-status {
+            min-height: 18px;
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        /* Notice */
+
+        .device-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 17px;
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            border-radius: 12px;
+            background: rgba(14, 165, 233, 0.06);
+        }
+
+        .device-notice-icon {
+            flex-shrink: 0;
+            color: #0ea5e9;
+        }
+
+        .device-notice h3 {
+            margin-bottom: 6px;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        .device-notice p {
+            color: var(--text-secondary);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 950px) {
+            .devices-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .device-summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .device-card {
+                padding: 16px;
+            }
+
+            .device-card-info {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .device-modal-content {
+                padding: 18px;
+            }
+
+            .device-modal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .device-settings-actions {
+                flex-direction: column;
+            }
+
+            .device-settings-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/premium-refresh.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <main class="main-content">
+
+            <div class="page-container">
+
+                <section class="page-content devices-page">
+
+                    <!-- PAGE HEADING -->
+
+                    <div class="devices-heading">
+
+                        <div>
+                            <h1>Device Management</h1>
+
+                            <p>
+                                Monitor ESP32 devices, check connection
+                                status and manage registered monitoring
+                                devices.
+                            </p>
+                        </div>
+
+                        <div class="devices-heading-badge">
+                            DEVICE CONTROL CENTER
+                        </div>
+
+                    </div>
+
+                    <!-- DEVICE SUMMARY -->
+
+                    <section class="device-summary-grid">
+
+                        <article class="device-summary-card">
+                            <span>Total Devices</span>
+
+                            <strong id="devicesTotalCount">0</strong>
+
+                            <small>Registered monitoring devices</small>
+                        </article>
+
+                        <article class="device-summary-card">
+                            <span>Online Devices</span>
+
+                            <strong
+                                id="devicesOnlineCount"
+                                style="color: #10b981;"
+                            >0</strong>
+
+                            <small>Currently active devices</small>
+                        </article>
+
+                        <article class="device-summary-card">
+                            <span>Offline Devices</span>
+
+                            <strong
+                                id="devicesOfflineCount"
+                                style="color: #ef4444;"
+                            >0</strong>
+
+                            <small>Devices not currently reporting</small>
+                        </article>
+
+                    </section>
+
+                    <!-- DEVICE LIST -->
+
+                    <section>
+
+                        <div class="device-section-heading">
+
+                            <div>
+                                <h2>Registered Devices</h2>
+
+                                <p>
+                                    View the status and information
+                                    of your connected ESP32 devices.
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                id="refreshDevices"
+                            >
+                                Refresh Devices
+                            </button>
+
+                        </div>
+
+                        <p
+                            id="devicesStatus"
+                            role="status"
+                            aria-live="polite"
+                            style="
+                                min-height: 20px;
+                                margin-bottom: 13px;
+                                color: var(--text-secondary);
+                                font-size: 12px;
+                            "
+                        >
+                            Loading device information...
+                        </p>
+
+                        <div
+                            class="devices-container"
+                            id="devicesContainer"
+                        >
+
+                            <div class="devices-empty">
+                                Loading registered devices...
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- DEVICE DETAILS MODAL -->
+
+                    <div
+                        class="device-modal"
+                        id="deviceDetailsModal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="deviceDetailsTitle"
+                    >
+
+                        <div class="device-modal-content">
+
+                            <div class="device-modal-header">
+
+                                <h2 id="deviceDetailsTitle">
+                                    Device Details
+                                </h2>
+
+                                <button
+                                    type="button"
+                                    class="device-modal-close"
+                                    id="closeDeviceDetails"
+                                    aria-label="Close device details"
+                                >
+                                    ×
+                                </button>
+
+                            </div>
+
+                            <div class="device-modal-grid">
+
+                                <div class="device-modal-field">
+                                    <span>Device Name</span>
+
+                                    <strong id="deviceDetailName">—</strong>
+                                </div>
+
+                                <div class="device-modal-field">
+                                    <span>Device ID</span>
+
+                                    <strong id="deviceDetailId">—</strong>
+                                </div>
+
+                                <div class="device-modal-field">
+                                    <span>Connection Status</span>
+
+                                    <strong id="deviceDetailStatus">—</strong>
+                                </div>
+
+                                <div class="device-modal-field">
+                                    <span>Last Seen</span>
+
+                                    <strong id="deviceDetailLastSeen">—</strong>
+                                </div>
+
+                                <div class="device-modal-field">
+                                    <span>Firmware Version</span>
+
+                                    <strong id="deviceDetailFirmware">—</strong>
+                                </div>
+
+                                <div class="device-modal-field">
+                                    <span>IP Address</span>
+
+                                    <strong id="deviceDetailIP">—</strong>
+                                </div>
+
+                                <div class="device-modal-field">
+                                    <span>Temperature</span>
+
+                                    <strong id="deviceDetailTemperature">—</strong>
+                                </div>
+
+                                <div class="device-modal-field">
+                                    <span>TDS</span>
+
+                                    <strong id="deviceDetailTDS">—</strong>
+                                </div>
+
+                                <div class="device-modal-field">
+                                    <span>Turbidity</span>
+
+                                    <strong id="deviceDetailTurbidity">—</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DEVICE SETTINGS MODAL -->
+
+                    <div
+                        class="device-modal"
+                        id="deviceSettingsModal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="deviceSettingsTitle"
+                    >
+
+                        <div class="device-modal-content">
+
+                            <div class="device-modal-header">
+
+                                <h2 id="deviceSettingsTitle">
+                                    Device Settings
+                                </h2>
+
+                                <button
+                                    type="button"
+                                    class="device-modal-close"
+                                    id="closeDeviceSettings"
+                                    aria-label="Close device settings"
+                                >
+                                    ×
+                                </button>
+
+                            </div>
+
+                            <form
+                                class="device-settings-form"
+                                id="deviceSettingsForm"
+                            >
+
+                                <div class="device-settings-field">
+
+                                    <label for="deviceSettingsName">
+                                        Device Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="deviceSettingsName"
+                                        name="deviceName"
+                                        placeholder="Enter device name"
+                                        maxlength="60"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="device-settings-field">
+
+                                    <label for="deviceSettingsId">
+                                        Device ID
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="deviceSettingsId"
+                                        name="deviceId"
+                                        readonly
+                                    >
+
+                                </div>
+
+                                <p
+                                    class="device-settings-status"
+                                    id="deviceSettingsStatus"
+                                    role="status"
+                                    aria-live="polite"
+                                ></p>
+
+                                <div class="device-settings-actions">
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-primary"
+                                        id="saveDeviceSettings"
+                                    >
+                                        Save Changes
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-secondary"
+                                        id="cancelSettings"
+                                    >
+                                        Cancel
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DEVICE INFORMATION -->
+
+                    <section class="device-notice">
+
+                        <div class="device-notice-icon">
+
+                            <svg
+                                width="22"
+                                height="22"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                                <path d="M9 7h6"></path>
+                                <path d="M9 11h6"></path>
+                                <path d="M9 15h2"></path>
+                                <path d="M12 19h.01"></path>
+                            </svg>
+
+                        </div>
+
+                        <div>
+                            <h3>ESP32 Device Information</h3>
+
+                            <p>
+                                AquaSense receives sensor measurements
+                                from ESP32 devices through Firebase
+                                Realtime Database. Device status depends
+                                on the latest data received from the
+                                device. Make sure your ESP32 is connected
+                                to Wi-Fi and configured with the correct
+                                Firebase database settings.
+                            </p>
+                        </div>
+
+                    </section>
+
+                    <!-- FOOTER -->
+
+                    <footer class="aquasense-footer" role="contentinfo">
+  <span class="footer-copy">© <span class="footer-year">2026</span> AquaSense</span>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <span class="footer-tagline" data-i18n="Intelligent Water Quality Monitoring">Intelligent Water Quality Monitoring</span>
+</footer>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    
+
+    <!-- SHARED COMPONENTS -->
+
+    <script type="module" src="../js/components/sidebar.js"></script>
+    <script type="module" src="../js/components/header.js"></script>
+
+    <!-- DEVICE MANAGEMENT -->
+
+    <script type="module" src="../js/pages/devices.js"></script>
+
+    <script src="../js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="AquaSense Historical Data - Browse, filter, analyze and export historical water quality sensor measurements."
+    >
+
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Historical Data | AquaSense</title>
+
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        /* =====================================
+           HISTORY PAGE
+        ===================================== */
+        .lm-eyebrow {
+            display: inline-block;
+            color: #18c9df;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+            margin-bottom: 9px;
+        }
+        .history-page {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .history-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .history-heading h1 {
+            margin-bottom: 8px;
+        }
+
+        .history-heading p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .history-heading-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* SUMMARY */
+
+        .history-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .history-summary-card {
+            padding: 21px;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            background: var(--card-bg);
+        }
+
+        .history-summary-card span {
+            display: block;
+            margin-bottom: 11px;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .history-summary-card strong {
+            display: block;
+            color: var(--text-primary);
+            font-size: 22px;
+            font-weight: 750;
+        }
+
+        /* FILTER PANEL */
+
+        .history-filter-panel {
+            padding: 22px;
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            background: var(--card-bg);
+        }
+
+        .history-filter-heading {
+            margin-bottom: 18px;
+        }
+
+        .history-filter-heading h2 {
+            margin-bottom: 5px;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .history-filter-heading p {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .history-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+
+        .history-filter-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-filter-field label {
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .history-filter-field input,
+        .history-filter-field select {
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 12px;
+            border: 1px solid var(--card-border);
+            border-radius: 9px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .history-filter-field input:focus,
+        .history-filter-field select:focus {
+            outline: 2px solid rgba(14, 165, 233, 0.2);
+            border-color: #0ea5e9;
+        }
+
+        .history-filter-actions {
+            display: flex;
+            gap: 9px;
+        }
+
+        .history-filter-actions button {
+            flex: 1;
+        }
+
+        /* STATUS */
+
+        .history-status {
+            padding: 12px 15px;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        /* TABLE */
+
+        .history-table-card {
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            background: var(--card-bg);
+        }
+
+        .history-table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 20px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .history-table-header h2 {
+            margin-bottom: 5px;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .history-table-header p {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .history-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 15px 16px;
+            border-bottom: 1px solid var(--card-border);
+            white-space: nowrap;
+            font-size: 12px;
+        }
+
+        .history-table th {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-weight: 650;
+        }
+
+        .history-table td {
+            color: var(--text-primary);
+        }
+
+        .history-table tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .history-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .history-table .table-empty {
+            padding: 35px 15px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* PAGINATION */
+
+        .history-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 18px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .history-page-label {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        /* DETAIL MODAL */
+
+        .history-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+        }
+
+        .history-modal[hidden] {
+            display: none;
+        }
+
+        .history-modal-content {
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            border: 1px solid var(--card-border);
+            border-radius: 17px;
+            background: var(--card-bg);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+        }
+
+        .history-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .history-modal-header h2 {
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+
+        .history-modal-close {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--card-border);
+            border-radius: 9px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .history-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .history-detail-item {
+            padding: 15px;
+            border: 1px solid var(--card-border);
+            border-radius: 11px;
+            background: var(--bg-secondary);
+        }
+
+        .history-detail-item span {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .history-detail-item strong {
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .history-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* INFORMATION */
+
+        .history-information {
+            padding: 16px 18px;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .history-information strong {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 1050px) {
+            .history-filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .history-summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history-filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history-filter-actions {
+                flex-direction: column;
+            }
+
+            .history-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history-pagination {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .history-heading-actions {
+                width: 100%;
+            }
+
+            .history-heading-actions button {
+                flex: 1;
+            }
+
+            .history-filter-panel {
+                padding: 15px;
+            }
+
+            .history-table-header {
+                padding: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/premium-refresh.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar injected by sidebar.js -->
+
+        <main class="main-content">
+
+            <!-- Header injected by header.js -->
+
+            <div class="page-container">
+
+                <section class="page-content history-page">
+
+                    <!-- =================================
+                         PAGE HEADING
+                    ================================== -->
+
+                    <div class="history-heading">
+
+                        <div>
+                            <span class="lm-eyebrow">
+                                AQUASENSE / DATA HISTORY
+                            </span>
+
+                            <h1>Historical Data</h1>
+
+                            <p>
+                                Browse previous water quality measurements,
+                                filter records and export historical data.
+                            </p>
+                        </div>
+
+                        <div class="history-heading-actions">
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                id="exportHistoryCSV"
+                            >
+                                Export CSV
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =================================
+                         SUMMARY CARDS
+                    ================================== -->
+
+                    <section class="history-summary-grid">
+
+                        <article class="history-summary-card">
+
+                            <span>Total Records</span>
+
+                            <strong id="historyTotalRecords">
+                                0
+                            </strong>
+
+                        </article>
+
+                        <article class="history-summary-card">
+
+                            <span>Current Page</span>
+
+                            <strong id="historyCurrentPage">
+                                1 / 1
+                            </strong>
+
+                        </article>
+
+                        <article class="history-summary-card">
+
+                            <span>Latest Measurement</span>
+
+                            <strong
+                                id="historyLatestMeasurement"
+                                style="font-size: 14px;"
+                            >
+                                —
+                            </strong>
+
+                        </article>
+
+                    </section>
+
+                    <!-- =================================
+                         FILTER PANEL
+                    ================================== -->
+
+                    <section class="history-filter-panel">
+
+                        <div class="history-filter-heading">
+
+                            <h2>Filter Measurements</h2>
+
+                            <p>
+                                Select dates, sensor type or search for a
+                                specific measurement record.
+                            </p>
+
+                        </div>
+
+                        <div class="history-filter-grid">
+
+                            <div class="history-filter-field">
+
+                                <label for="historyStartDate">
+                                    Start Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="historyStartDate"
+                                >
+
+                            </div>
+
+                            <div class="history-filter-field">
+
+                                <label for="historyEndDate">
+                                    End Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="historyEndDate"
+                                >
+
+                            </div>
+
+                            <div class="history-filter-field">
+
+                                <label for="historySensorFilter">
+                                    Sensor Type
+                                </label>
+
+                                <select id="historySensorFilter">
+
+                                    <option value="all">
+                                        All Sensors
+                                    </option>
+
+                                    <option value="temperature">
+                                        Temperature
+                                    </option>
+
+                                    <option value="tds">
+                                        TDS
+                                    </option>
+
+                                    <option value="ec">
+                                        Electrical Conductivity
+                                    </option>
+
+                                    <option value="turbidity">
+                                        Turbidity
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="history-filter-field">
+
+                                <label for="historySearch">
+                                    Search Records
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="historySearch"
+                                    placeholder="Search device ID or record..."
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="history-filter-actions"
+                            style="margin-top: 17px;"
+                        >
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                id="applyHistoryFilter"
+                            >
+                                Apply Filters
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                id="historyResetFilters"
+                            >
+                                Reset Filters
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                    <!-- =================================
+                         STATUS
+                    ================================== -->
+
+                    <div
+                        class="history-status"
+                        id="historyStatus"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Waiting for historical data...
+                    </div>
+
+                    <!-- =================================
+                         HISTORY TABLE
+                    ================================== -->
+
+                    <section class="history-table-card">
+
+                        <div class="history-table-header">
+
+                            <div>
+                                <h2>Measurement Records</h2>
+
+                                <p>
+                                    Historical sensor readings stored in Firebase.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="history-table-wrapper">
+
+                            <table class="history-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Date & Time</th>
+                                        <th>Device ID</th>
+                                        <th>Temperature</th>
+                                        <th>TDS</th>
+                                        <th>EC</th>
+                                        <th>Turbidity</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="historyTableBody">
+
+                                    <tr>
+                                        <td colspan="7" class="table-empty">
+                                            Loading historical measurements...
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <!-- Pagination -->
+
+                        <div
+                            class="history-pagination"
+                            id="historyPagination"
+                        >
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm"
+                                disabled
+                            >
+                                Previous
+                            </button>
+
+                            <span class="history-page-label">
+                                Page 1 of 1
+                            </span>
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm"
+                                disabled
+                            >
+                                Next
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                    <!-- =================================
+                         DATA INFORMATION
+                    ================================== -->
+
+                    <div class="history-information">
+
+                        <strong>Data information:</strong>
+
+                        Historical records are retrieved from the
+                        AquaSense Firebase database. Missing sensor
+                        readings are displayed as unavailable.
+                        Exported records contain stored measurements
+                        and do not represent laboratory certification
+                        of drinking-water safety.
+
+                    </div>
+
+                    <!-- =================================
+                         DETAIL MODAL
+                    ================================== -->
+
+                    <div
+                        class="history-modal"
+                        id="historyDetailModal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="historyDetailTitle"
+                        aria-hidden="true"
+                        hidden
+                    >
+
+                        <div class="history-modal-content">
+
+                            <div class="history-modal-header">
+
+                                <h2 id="historyDetailTitle">
+                                    Measurement Details
+                                </h2>
+
+                                <button
+                                    type="button"
+                                    class="history-modal-close"
+                                    id="closeHistoryDetail"
+                                    aria-label="Close details"
+                                >
+                                    ×
+                                </button>
+
+                            </div>
+
+                            <div class="history-detail-grid">
+
+                                <div class="history-detail-item">
+                                    <span>Date & Time</span>
+                                    <strong id="historyDetailTimestamp">—</strong>
+                                </div>
+
+                                <div class="history-detail-item">
+                                    <span>Device ID</span>
+                                    <strong id="historyDetailDevice">—</strong>
+                                </div>
+
+                                <div class="history-detail-item">
+                                    <span>Temperature</span>
+                                    <strong id="historyDetailTemperature">—</strong>
+                                </div>
+
+                                <div class="history-detail-item">
+                                    <span>TDS</span>
+                                    <strong id="historyDetailTDS">—</strong>
+                                </div>
+
+                                <div class="history-detail-item">
+                                    <span>Electrical Conductivity</span>
+                                    <strong id="historyDetailEC">—</strong>
+                                </div>
+
+                                <div class="history-detail-item">
+                                    <span>Turbidity</span>
+                                    <strong id="historyDetailTurbidity">—</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="history-modal-footer">
+
+                                <button
+                                    type="button"
+                                    class="btn btn-primary"
+                                    id="closeHistoryDetailFooter"
+                                >
+                                    Close
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =================================
+                         FOOTER
+                    ================================== -->
+
+                    <footer class="aquasense-footer" role="contentinfo">
+  <span class="footer-copy">© <span class="footer-year">2026</span> AquaSense</span>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <span class="footer-tagline" data-i18n="Intelligent Water Quality Monitoring">Intelligent Water Quality Monitoring</span>
+</footer>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script>
+        document
+            .getElementById("closeHistoryDetailFooter")
+            .addEventListener("click", () => {
+                document
+                    .getElementById("closeHistoryDetail")
+                    .click();
+            });
+    </script>
+
+    <!-- Shared Components -->
+    <script type="module" src="../js/components/sidebar.js"></script>
+    <script type="module" src="../js/components/header.js"></script>
+
+    <!-- History Page -->
+    <script type="module" src="../js/pages/history.js"></script>
+
+    <script src="../js/i18n.js"></script>
+</body>
+</html>

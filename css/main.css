@@ -1,0 +1,717 @@
+
+/* =========================================================
+   AQUASENSE
+   Intelligent Water Quality Monitoring Platform
+   File: css/main.css
+   Version: 1.0.0
+   ========================================================= */
+
+
+/* =========================================================
+   01. GOOGLE FONTS
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+
+/* =========================================================
+   02. ROOT DESIGN TOKENS
+   ========================================================= */
+
+:root {
+
+    /* -----------------------------------------------------
+       BRAND COLORS
+    ----------------------------------------------------- */
+
+    --color-primary: #20C5D5;
+    --color-primary-hover: #16B4C5;
+    --color-primary-active: #119BAA;
+
+    --color-secondary: #7B8CFF;
+    --color-accent: #38D9C5;
+
+    /* -----------------------------------------------------
+       BACKGROUND COLORS
+    ----------------------------------------------------- */
+
+    --bg-main: #0B1424;
+    --bg-primary: #101B2D;
+    --bg-secondary: #142238;
+    --bg-tertiary: #192A42;
+
+    --bg-elevated: #1B2D46;
+    --bg-hover: #203650;
+
+    --bg-overlay: rgba(5, 12, 23, 0.75);
+
+    /* -----------------------------------------------------
+       CARD COLORS
+    ----------------------------------------------------- */
+
+    --card-bg: #142238;
+    --card-bg-hover: #192A42;
+
+    --card-border: rgba(148, 170, 200, 0.12);
+    --card-border-hover: rgba(32, 197, 213, 0.35);
+
+    /* -----------------------------------------------------
+       TEXT COLORS
+    ----------------------------------------------------- */
+
+    --text-primary: #F1F6FC;
+    --text-secondary: #A3B2C7;
+    --text-muted: #73849D;
+    --text-disabled: #50617A;
+    --text-inverse: #07111F;
+
+    /* -----------------------------------------------------
+       STATUS COLORS
+    ----------------------------------------------------- */
+
+    --status-success: #27C99A;
+    --status-success-bg: rgba(39, 201, 154, 0.12);
+
+    --status-warning: #F3B64C;
+    --status-warning-bg: rgba(243, 182, 76, 0.12);
+
+    --status-danger: #F16D78;
+    --status-danger-bg: rgba(241, 109, 120, 0.12);
+
+    --status-info: #4BA7F5;
+    --status-info-bg: rgba(75, 167, 245, 0.12);
+
+    /* -----------------------------------------------------
+       SENSOR COLORS
+    ----------------------------------------------------- */
+
+    --sensor-temperature: #F3B64C;
+    --sensor-tds: #20C5D5;
+    --sensor-ec: #A78BFA;
+    --sensor-turbidity: #38D9C5;
+
+    /* -----------------------------------------------------
+       GRADIENTS
+    ----------------------------------------------------- */
+
+    --gradient-primary:
+        linear-gradient(135deg, #20C5D5 0%, #1687BD 100%);
+
+    --gradient-accent:
+        linear-gradient(135deg, #38D9C5 0%, #20A6D2 100%);
+
+    --gradient-background:
+        linear-gradient(135deg, #0B1424 0%, #101F35 100%);
+
+    --gradient-card:
+        linear-gradient(
+            145deg,
+            rgba(32, 197, 213, 0.08),
+            rgba(123, 140, 255, 0.04)
+        );
+
+    /* -----------------------------------------------------
+       TYPOGRAPHY
+    ----------------------------------------------------- */
+
+    --font-primary: 'DM Sans', sans-serif;
+    --font-heading: 'Manrope', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-md: 1.0625rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.7;
+
+    /* -----------------------------------------------------
+       SPACING SYSTEM
+    ----------------------------------------------------- */
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+
+    /* -----------------------------------------------------
+       BORDER RADIUS
+    ----------------------------------------------------- */
+
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    --radius-2xl: 24px;
+    --radius-full: 9999px;
+
+    /* -----------------------------------------------------
+       SHADOWS
+    ----------------------------------------------------- */
+
+    --shadow-sm:
+        0 2px 8px rgba(0, 0, 0, 0.12);
+
+    --shadow-md:
+        0 8px 24px rgba(0, 0, 0, 0.18);
+
+    --shadow-lg:
+        0 16px 40px rgba(0, 0, 0, 0.25);
+
+    --shadow-glow:
+        0 0 24px rgba(32, 197, 213, 0.16);
+
+    --shadow-primary:
+        0 8px 24px rgba(32, 197, 213, 0.18);
+
+    /* -----------------------------------------------------
+       TRANSITIONS
+    ----------------------------------------------------- */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 400ms ease;
+
+    --transition-smooth:
+        all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* -----------------------------------------------------
+       Z-INDEX SYSTEM
+    ----------------------------------------------------- */
+
+    --z-base: 1;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-sidebar: 400;
+    --z-overlay: 500;
+    --z-modal: 600;
+    --z-tooltip: 700;
+
+    /* -----------------------------------------------------
+       LAYOUT VARIABLES
+    ----------------------------------------------------- */
+
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 80px;
+    --header-height: 76px;
+
+    --content-max-width: 1800px;
+
+    --page-padding: 32px;
+
+    /* -----------------------------------------------------
+       FOCUS
+    ----------------------------------------------------- */
+
+    --focus-ring:
+        0 0 0 3px rgba(32, 197, 213, 0.25);
+}
+
+
+/* =========================================================
+   03. CSS RESET
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+
+    background: var(--bg-main);
+    color: var(--text-primary);
+
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================================
+   04. GLOBAL ELEMENTS
+   ========================================================= */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+input,
+textarea,
+select {
+    color: var(--text-primary);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+::selection {
+    background: rgba(32, 197, 213, 0.3);
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   05. TYPOGRAPHY
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+h3 {
+    font-size: var(--font-size-xl);
+}
+
+h4 {
+    font-size: var(--font-size-lg);
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+}
+
+small {
+    font-size: var(--font-size-xs);
+}
+
+strong {
+    font-weight: var(--font-weight-semibold);
+}
+
+code,
+pre,
+.font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   06. GLOBAL UTILITY CLASSES
+   ========================================================= */
+
+.text-primary {
+    color: var(--text-primary);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-accent {
+    color: var(--color-primary);
+}
+
+.text-success {
+    color: var(--status-success);
+}
+
+.text-warning {
+    color: var(--status-warning);
+}
+
+.text-danger {
+    color: var(--status-danger);
+}
+
+.text-info {
+    color: var(--status-info);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.full-height {
+    height: 100%;
+}
+
+.relative {
+    position: relative;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   07. SCROLLBAR DESIGN
+   ========================================================= */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #344963 transparent;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #344963;
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+}
+
+
+/* =========================================================
+   08. FORM ELEMENTS
+   ========================================================= */
+
+input,
+textarea,
+select {
+    background: var(--bg-secondary);
+    border: 1px solid var(--card-border);
+
+    border-radius: var(--radius-md);
+
+    outline: none;
+
+    transition: var(--transition-normal);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring);
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   09. BUTTON BASE STYLES
+   ========================================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   10. GLOBAL ANIMATIONS
+   ========================================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(39, 201, 154, 0.35);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(39, 201, 154, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(39, 201, 154, 0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease both;
+}
+
+.animate-fade-up {
+    animation: fadeUp 0.45s ease both;
+}
+
+.animate-slide-right {
+    animation: slideInRight 0.4s ease both;
+}
+
+
+/* =========================================================
+   11. STATUS INDICATORS
+   ========================================================= */
+
+.status-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+
+.status-dot.online {
+    background: var(--status-success);
+    animation: pulse 2s infinite;
+}
+
+.status-dot.offline {
+    background: var(--status-danger);
+}
+
+.status-dot.warning {
+    background: var(--status-warning);
+}
+
+
+/* =========================================================
+   12. DATA DISPLAY
+   ========================================================= */
+
+.data-value {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+}
+
+.data-unit {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.data-label {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+
+/* =========================================================
+   13. SELECTION AND ACCESSIBILITY
+   ========================================================= */
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   14. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   15. DARK THEME DEFAULT
+   ========================================================= */
+
+:root {
+    color-scheme: dark;
+}
+
+
+/* =========================================================
+   END OF AQUASENSE MAIN DESIGN SYSTEM
+   ========================================================= */

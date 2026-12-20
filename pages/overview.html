@@ -1,0 +1,803 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AquaSense — intelligent real-time water quality monitoring dashboard.">
+    <meta name="theme-color" content="#071426">
+
+    <title>Overview | AquaSense</title>
+
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <!-- Premium Overview CSS -->
+    <link rel="stylesheet" href="../css/overview-premium.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../css/premium-refresh.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar and header are injected by shared components -->
+
+    <main class="main-content">
+
+        <div class="page-container overview-page">
+
+            <!-- =====================================
+                 TOP HEADER
+            ====================================== -->
+
+            <header class="ov-topbar">
+
+                <div class="ov-breadcrumb">
+
+                    <span>AquaSense</span>
+                    <span class="ov-slash">/</span>
+                    <strong>Overview</strong>
+
+                    <h1>Overview</h1>
+
+                    <p>
+                        Your water monitoring system at a glance.
+                    </p>
+
+                </div>
+
+                <div class="ov-top-actions">
+
+                    <div class="ov-datetime">
+
+                        <span class="ov-date-icon">▦</span>
+
+                        <span id="overviewDate">—</span>
+
+                        <span class="ov-time-icon">◷</span>
+
+                        <strong id="overviewClock">
+                            --:--:--
+                        </strong>
+
+                    </div>
+
+                    <span
+                        class="ov-connection"
+                        id="overviewConnection"
+                    >
+                        <i></i>
+
+                        <span id="overviewConnectionText">
+                            Checking device
+                        </span>
+                    </span>
+
+                    <button
+                        class="ov-icon-button"
+                        id="refreshOverview"
+                        type="button"
+                        aria-label="Refresh overview"
+                        title="Refresh data"
+                    >
+                        ↻
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 HERO SECTION
+            ====================================== -->
+
+            <section class="ov-hero">
+
+                <div class="ov-hero-copy">
+
+                    <span class="ov-kicker">
+                        INTELLIGENT WATER MONITORING
+                    </span>
+
+                    <h2>
+                        Welcome to
+                        <span>AquaSense</span>
+                        <span class="ov-wave">👋</span>
+                    </h2>
+
+                    <p>
+                        Monitor live water measurements,
+                        follow sensor activity and explore
+                        your water-quality data in one place.
+                    </p>
+
+                    <div class="ov-hero-actions">
+
+                        <a
+                            class="ov-button ov-button-primary"
+                            href="./live-monitoring.html"
+                        >
+                            ↗ &nbsp; View Live Data
+                        </a>
+
+                        <a
+                            class="ov-button ov-button-secondary"
+                            href="./water-quality.html"
+                        >
+                            ♢ &nbsp; Water Quality
+                        </a>
+
+                    </div>
+
+                    <div class="ov-hero-footnote">
+
+                        <span class="ov-pulse"></span>
+
+                        ESP32 · Firebase Realtime Database
+
+                    </div>
+
+                </div>
+
+
+                <!-- Decorative water illustration -->
+
+                <div
+                    class="ov-water-art"
+                    aria-hidden="true"
+                >
+
+                    <div class="ov-orbit orbit-one"></div>
+
+                    <div class="ov-orbit orbit-two"></div>
+
+                    <div class="ov-orbit orbit-three"></div>
+
+                    <div class="ov-water-drop">
+                        <span></span>
+                    </div>
+
+                    <div class="ov-water-glow"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 SENSOR MEASUREMENTS
+            ====================================== -->
+
+            <section class="ov-section">
+
+                <div class="ov-section-heading">
+
+                    <div>
+
+                        <span class="ov-kicker">
+                            LIVE DATA
+                        </span>
+
+                        <h2>Sensor Measurements</h2>
+
+                        <p>
+                            Latest values received from your ESP32 device.
+                        </p>
+
+                    </div>
+
+                    <span class="ov-live-label">
+
+                        <i></i>
+
+                        Live monitoring
+
+                    </span>
+
+                </div>
+
+
+                <div class="ov-metric-grid">
+
+
+                    <!-- TEMPERATURE -->
+
+                    <article class="ov-metric-card metric-temperature">
+
+                        <div class="ov-metric-top">
+
+                            <span class="ov-metric-icon">
+                                ♨
+                            </span>
+
+                            <span class="ov-metric-label">
+                                TEMPERATURE
+                            </span>
+
+                            <span
+                                class="ov-metric-state"
+                                id="temperatureState"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                        <div class="ov-metric-reading">
+
+                            <strong id="overviewTemperature">
+                                —
+                            </strong>
+
+                            <span>°C</span>
+
+                        </div>
+
+                        <p>Water temperature</p>
+
+                        <div class="ov-metric-bottom">
+
+                            <span class="ov-mini-line"></span>
+
+                            <span id="temperatureUpdated">
+                                Waiting for data
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- TDS -->
+
+                    <article class="ov-metric-card metric-tds">
+
+                        <div class="ov-metric-top">
+
+                            <span class="ov-metric-icon">
+                                ♢
+                            </span>
+
+                            <span class="ov-metric-label">
+                                TOTAL DISSOLVED SOLIDS
+                            </span>
+
+                            <span
+                                class="ov-metric-state"
+                                id="tdsState"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                        <div class="ov-metric-reading">
+
+                            <strong id="overviewTDS">
+                                —
+                            </strong>
+
+                            <span>ppm</span>
+
+                        </div>
+
+                        <p>Estimated dissolved solids</p>
+
+                        <div class="ov-metric-bottom">
+
+                            <span class="ov-mini-line"></span>
+
+                            <span id="tdsUpdated">
+                                Waiting for data
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ELECTRICAL CONDUCTIVITY -->
+
+                    <article class="ov-metric-card metric-ec">
+
+                        <div class="ov-metric-top">
+
+                            <span class="ov-metric-icon">
+                                ϟ
+                            </span>
+
+                            <span class="ov-metric-label">
+                                CONDUCTIVITY
+                            </span>
+
+                            <span
+                                class="ov-metric-state"
+                                id="ecState"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                        <div class="ov-metric-reading">
+
+                            <strong id="overviewEC">
+                                —
+                            </strong>
+
+                            <span>µS/cm</span>
+
+                        </div>
+
+                        <p id="ecDescription">
+                            Electrical conductivity
+                        </p>
+
+                        <div class="ov-metric-bottom">
+
+                            <span class="ov-mini-line"></span>
+
+                            <span id="ecUpdated">
+                                Waiting for data
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- TURBIDITY -->
+
+                    <article class="ov-metric-card metric-turbidity">
+
+                        <div class="ov-metric-top">
+
+                            <span class="ov-metric-icon">
+                                ✣
+                            </span>
+
+                            <span class="ov-metric-label">
+                                TURBIDITY
+                            </span>
+
+                            <span
+                                class="ov-metric-state"
+                                id="turbidityState"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                        <div class="ov-metric-reading">
+
+                            <strong id="overviewTurbidity">
+                                —
+                            </strong>
+
+                            <span id="turbidityUnit">
+                                —
+                            </span>
+
+                        </div>
+
+                        <p id="turbidityDescription">
+                            Water clarity sensor
+                        </p>
+
+                        <div class="ov-metric-bottom">
+
+                            <span class="ov-mini-line"></span>
+
+                            <span id="turbidityUpdated">
+                                Waiting for data
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 WATER QUALITY + CHART
+            ====================================== -->
+
+            <section class="ov-middle-grid">
+
+
+                <!-- WATER QUALITY STATUS -->
+
+                <article class="ov-panel ov-quality-panel">
+
+                    <div class="ov-panel-heading">
+
+                        <div class="ov-panel-title">
+
+                            <span class="ov-panel-icon">
+                                ♢
+                            </span>
+
+                            <div>
+
+                                <h2>Water Quality Status</h2>
+
+                                <p>
+                                    Preliminary sensor-based screening
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <span
+                            class="ov-status-pill status-neutral"
+                            id="overviewQualityBadge"
+                        >
+                            Awaiting data
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="ov-quality-content"
+                        id="overviewQualityBox"
+                    >
+
+                        <div
+                            class="ov-quality-symbol"
+                            id="overviewQualityIcon"
+                        >
+                            ···
+                        </div>
+
+                        <div>
+
+                            <h3 id="overviewQualityTitle">
+                                Waiting for sensor readings
+                            </h3>
+
+                            <p id="overviewQualityMessage">
+                                The system will assess available
+                                measurements after data is received.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ov-quality-note">
+
+                        <strong>Note</strong>
+
+                        <span>
+                            This is a preliminary screening,
+                            not a laboratory test or drinking-water
+                            safety certification.
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="./water-quality.html"
+                        class="ov-text-link"
+                    >
+                        Open water quality assessment
+                        <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- TDS CHART -->
+
+                <article class="ov-panel ov-chart-panel">
+
+                    <div class="ov-panel-heading">
+
+                        <div class="ov-panel-title">
+
+                            <span class="ov-panel-icon">
+                                ⌁
+                            </span>
+
+                            <div>
+
+                                <h2>TDS Trend</h2>
+
+                                <p>
+                                    Recent recorded measurements
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <a
+                            href="./analytics.html"
+                            class="ov-text-link"
+                        >
+                            Analytics
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+
+                    <div class="ov-chart-wrap">
+
+                        <canvas
+                            id="overviewTDSChart"
+                            aria-label="Recent TDS trend chart"
+                        ></canvas>
+
+                        <div
+                            class="ov-chart-empty"
+                            id="overviewChartEmpty"
+                        >
+                            Historical measurements will appear
+                            here when available.
+                        </div>
+
+                    </div>
+
+
+                    <div class="ov-chart-legend">
+
+                        <span>
+                            <i></i>
+                            TDS (ppm)
+                        </span>
+
+                        <span id="overviewChartCount">
+                            0 records
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================
+                 DEVICE INFORMATION + RECENT DATA
+            ====================================== -->
+
+            <section class="ov-lower-grid">
+
+
+                <!-- DEVICE INFORMATION -->
+
+                <article class="ov-panel ov-device-panel">
+
+                    <div class="ov-panel-heading">
+
+                        <div class="ov-panel-title">
+
+                            <span class="ov-panel-icon">
+                                ▣
+                            </span>
+
+                            <div>
+
+                                <h2>Device & Data Information</h2>
+
+                                <p>
+                                    Connection and update details
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <span
+                            class="ov-status-pill status-neutral"
+                            id="overviewDeviceBadge"
+                        >
+                            Unknown
+                        </span>
+
+                    </div>
+
+
+                    <div class="ov-device-details">
+
+
+                        <div class="ov-device-item">
+
+                            <span class="ov-device-symbol">
+                                ▤
+                            </span>
+
+                            <span>MONITORING DEVICE</span>
+
+                            <strong id="overviewDeviceId">
+                                ESP32_AQUASENSE
+                            </strong>
+
+                        </div>
+
+
+                        <div class="ov-device-item">
+
+                            <span class="ov-device-symbol">
+                                ⌁
+                            </span>
+
+                            <span>DATA SOURCE</span>
+
+                            <strong>
+                                Firebase Realtime DB
+                            </strong>
+
+                        </div>
+
+
+                        <div class="ov-device-item">
+
+                            <span class="ov-device-symbol">
+                                ◷
+                            </span>
+
+                            <span>LAST UPDATE</span>
+
+                            <strong id="overviewLastUpdate">
+                                No data received
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ov-device-footer">
+
+                        <span>
+
+                            <i id="overviewDeviceDot"></i>
+
+                            <span id="overviewDeviceMessage">
+                                Waiting for device connection
+                            </span>
+
+                        </span>
+
+                        <span id="overviewLastSeen">
+                            —
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- RECENT MEASUREMENTS -->
+
+                <article class="ov-panel ov-recent-panel">
+
+                    <div class="ov-panel-heading">
+
+                        <div class="ov-panel-title">
+
+                            <span class="ov-panel-icon">
+                                ▤
+                            </span>
+
+                            <div>
+
+                                <h2>Recent Measurements</h2>
+
+                                <p>
+                                    Latest saved records from Firebase
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <a
+                            href="./history.html"
+                            class="ov-text-link"
+                        >
+                            View all
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+
+                    <div class="ov-table-scroll">
+
+                        <table class="ov-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>TIME</th>
+                                    <th>TEMP (°C)</th>
+                                    <th>TDS (ppm)</th>
+                                    <th>TURBIDITY</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="overviewRecentBody">
+
+                                <tr>
+                                    <td
+                                        colspan="4"
+                                        class="ov-table-empty"
+                                    >
+                                        Loading measurements…
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================
+                 FOOTER
+            ====================================== -->
+
+            <footer class="aquasense-footer" role="contentinfo">
+  <span class="footer-copy">© <span class="footer-year">2026</span> AquaSense</span>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <span class="footer-tagline" data-i18n="Intelligent Water Quality Monitoring">Intelligent Water Quality Monitoring</span>
+</footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT
+====================================== -->
+
+<script
+    type="module"
+    src="../js/components/sidebar.js"
+></script>
+
+<script
+    type="module"
+    src="../js/components/header.js"
+></script>
+
+<script
+    type="module"
+    src="../js/pages/overview.js"
+></script>
+
+    <script src="../js/i18n.js"></script>
+</body>
+</html>

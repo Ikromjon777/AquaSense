@@ -1,0 +1,72 @@
+{
+  "features": [
+    "Temperature_C",
+    "TDS_ppm",
+    "EC_uScm",
+    "Turbidity_raw",
+    "pH",
+    "Hardness_mgL",
+    "Chlorine_mgL",
+    "Nitrate_mgL"
+  ],
+  "metrics": {
+    "decision_tree": {
+      "name": "Decision Tree",
+      "accuracy": 79.75,
+      "precision": 91.97,
+      "recall": 80.7,
+      "f1": 85.97,
+      "roc_auc": 85.23,
+      "confusion_matrix": [
+        [
+          425,
+          130
+        ],
+        [
+          356,
+          1489
+        ]
+      ]
+    },
+    "xgboost": {
+      "name": "XGBoost",
+      "accuracy": 86.75,
+      "precision": 88.04,
+      "recall": 95.77,
+      "f1": 91.74,
+      "roc_auc": 89.66,
+      "confusion_matrix": [
+        [
+          315,
+          240
+        ],
+        [
+          78,
+          1767
+        ]
+      ]
+    },
+    "neural_network": {
+      "name": "Neural Network",
+      "accuracy": 86.0,
+      "precision": 87.15,
+      "recall": 95.93,
+      "f1": 91.33,
+      "roc_auc": 87.9,
+      "confusion_matrix": [
+        [
+          294,
+          261
+        ],
+        [
+          75,
+          1770
+        ]
+      ]
+    }
+  },
+  "rows": 12000,
+  "train_rows": 9600,
+  "test_rows": 2400,
+  "trained_at": "2026-12-20T16:25:11.500019+00:00"
+}

@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AquaSense - Water Quality Reports and Statistical Analysis">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Reports | AquaSense</title>
+
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .reports-page {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .reports-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .reports-heading h1 {
+            margin-bottom: 8px;
+        }
+
+        .reports-heading p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .reports-heading-badge {
+            padding: 8px 13px;
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            border-radius: 30px;
+            background: rgba(14, 165, 233, 0.08);
+            color: #0ea5e9;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* Report filters */
+
+        .report-filter-card {
+            padding: 22px;
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            background: var(--card-bg);
+        }
+
+        .report-section-title {
+            margin-bottom: 18px;
+        }
+
+        .report-section-title h2 {
+            margin-bottom: 6px;
+            color: var(--text-primary);
+            font-size: 17px;
+        }
+
+        .report-section-title p {
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .report-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .report-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .report-field label {
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .report-field input {
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 12px;
+            border: 1px solid var(--card-border);
+            border-radius: 9px;
+            outline: none;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font: inherit;
+            font-size: 12px;
+        }
+
+        .report-field input:focus {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .report-filter-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .report-filter-actions button {
+            min-height: 42px;
+        }
+
+        .report-status {
+            min-height: 20px;
+            margin-top: 13px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Summary cards */
+
+        .report-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .report-summary-card {
+            min-width: 0;
+            padding: 19px;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            background: var(--card-bg);
+        }
+
+        .report-summary-card span {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .report-summary-card strong {
+            display: block;
+            overflow-wrap: anywhere;
+            color: var(--text-primary);
+            font-size: 23px;
+            font-weight: 750;
+        }
+
+        .report-summary-card small {
+            display: block;
+            margin-top: 8px;
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+
+        /* Report content */
+
+        .report-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .report-content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .report-content-header h2 {
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+
+        .report-generated {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .report-panel {
+            min-width: 0;
+            padding: 22px;
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            background: var(--card-bg);
+        }
+
+        .report-panel h3 {
+            margin-bottom: 17px;
+            color: var(--text-primary);
+            font-size: 15px;
+        }
+
+        .report-period-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .report-period-item {
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+        }
+
+        .report-period-item span {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .report-period-item strong {
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        /* Statistics table */
+
+        .report-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .report-table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .report-table th,
+        .report-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 12px;
+        }
+
+        .report-table th {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-weight: 650;
+        }
+
+        .report-table td {
+            color: var(--text-primary);
+        }
+
+        .report-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Water assessment */
+
+        .report-assessment {
+            padding: 19px;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            background: var(--bg-secondary);
+        }
+
+        .report-assessment h4 {
+            margin-bottom: 9px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .report-assessment p {
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* Latest measurements */
+
+        .report-measurement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .report-measurement-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+        }
+
+        .report-measurement-item span {
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .report-measurement-item strong {
+            color: var(--text-primary);
+            font-size: 12px;
+        }
+
+        /* Actions */
+
+        .report-export-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .report-export-actions button {
+            min-height: 42px;
+        }
+
+        /* Notice */
+
+        .report-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 17px;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 12px;
+            background: rgba(245, 158, 11, 0.06);
+        }
+
+        .report-notice-icon {
+            flex-shrink: 0;
+            color: #d97706;
+        }
+
+        .report-notice h3 {
+            margin-bottom: 6px;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        .report-notice p {
+            color: var(--text-secondary);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 1000px) {
+            .report-summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .report-filter-grid,
+            .report-period-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .report-summary-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .report-panel,
+            .report-filter-card {
+                padding: 16px;
+            }
+
+            .report-filter-actions,
+            .report-export-actions {
+                flex-direction: column;
+            }
+
+            .report-filter-actions button,
+            .report-export-actions button {
+                width: 100%;
+            }
+
+            .report-summary-card {
+                padding: 14px;
+            }
+
+            .report-summary-card strong {
+                font-size: 19px;
+            }
+        }
+
+        @media print {
+            .sidebar,
+            .header,
+            .report-filter-card,
+            .report-export-actions,
+            .reports-heading-badge {
+                display: none !important;
+            }
+
+            .main-content {
+                margin: 0 !important;
+                width: 100% !important;
+            }
+
+            .page-container {
+                padding: 0 !important;
+            }
+
+            .report-panel,
+            .report-summary-card {
+                break-inside: avoid;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/premium-refresh.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <main class="main-content">
+
+            <div class="page-container">
+
+                <section class="page-content reports-page">
+
+                    <!-- Page heading -->
+
+                    <div class="reports-heading">
+
+                        <div>
+                            <h1>Reports & Statistics</h1>
+
+                            <p>
+                                Generate detailed water quality reports,
+                                analyze sensor measurements and export
+                                monitoring results.
+                            </p>
+                        </div>
+
+                        <div class="reports-heading-badge">
+                            REPORT CENTER
+                        </div>
+
+                    </div>
+
+                    <!-- Date filters -->
+
+                    <section class="report-filter-card">
+
+                        <div class="report-section-title">
+                            <h2>Report Configuration</h2>
+
+                            <p>
+                                Select a date range to generate a
+                                water quality monitoring report.
+                            </p>
+                        </div>
+
+                        <div class="report-filter-grid">
+
+                            <div class="report-field">
+                                <label for="reportStartDate">
+                                    Start Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="reportStartDate"
+                                >
+                            </div>
+
+                            <div class="report-field">
+                                <label for="reportEndDate">
+                                    End Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="reportEndDate"
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="report-filter-actions">
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                id="generateReport"
+                            >
+                                Generate Report
+                            </button>
+
+                        </div>
+
+                        <p
+                            class="report-status"
+                            id="reportStatus"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Select a date range and generate your report.
+                        </p>
+
+                    </section>
+
+                    <!-- Summary cards -->
+
+                    <section>
+
+                        <div class="report-section-title">
+                            <h2>Report Overview</h2>
+
+                            <p>
+                                Summary of measurements for the selected period.
+                            </p>
+                        </div>
+
+                        <div class="report-summary-grid">
+
+                            <article class="report-summary-card">
+                                <span>Total Measurements</span>
+
+                                <strong id="reportTotalMeasurements">—</strong>
+
+                                <small>Records in selected period</small>
+                            </article>
+
+                            <article class="report-summary-card">
+                                <span>Report Start</span>
+
+                                <strong id="reportStartTime">—</strong>
+
+                                <small>Beginning of report period</small>
+                            </article>
+
+                            <article class="report-summary-card">
+                                <span>Report End</span>
+
+                                <strong id="reportEndTime">—</strong>
+
+                                <small>End of report period</small>
+                            </article>
+
+                            <article class="report-summary-card">
+                                <span>Generated At</span>
+
+                                <strong
+                                    id="reportGeneratedAt"
+                                    style="font-size: 15px;"
+                                >—</strong>
+
+                                <small>Report creation time</small>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Report body -->
+
+                    <section class="report-content" id="reportContent">
+
+                        <div class="report-content-header">
+                            <h2>Detailed Report</h2>
+
+                            <span class="report-generated">
+                                AquaSense Monitoring System
+                            </span>
+                        </div>
+
+                        <!-- Period information -->
+
+                        <article class="report-panel">
+
+                            <h3>Reporting Period</h3>
+
+                            <div class="report-period-grid">
+
+                                <div class="report-period-item">
+                                    <span>Start Date</span>
+
+                                    <strong id="reportPeriodStart">
+                                        Not generated
+                                    </strong>
+                                </div>
+
+                                <div class="report-period-item">
+                                    <span>End Date</span>
+
+                                    <strong id="reportPeriodEnd">
+                                        Not generated
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <!-- Statistics -->
+
+                        <article class="report-panel">
+
+                            <h3>Sensor Statistics</h3>
+
+                            <div class="report-table-wrapper">
+
+                                <table class="report-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Sensor</th>
+                                            <th>Average</th>
+                                            <th>Minimum</th>
+                                            <th>Maximum</th>
+                                            <th>Std. Deviation</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="reportStatisticsTable">
+
+                                        <tr>
+                                            <td colspan="5">
+                                                No report data available.
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </article>
+
+                        <!-- Water assessment -->
+
+                        <article class="report-panel">
+
+                            <h3>Water Quality Assessment</h3>
+
+                            <div
+                                class="report-assessment"
+                                id="reportWaterAssessment"
+                            >
+                                <h4>Awaiting Assessment</h4>
+
+                                <p>
+                                    Generate a report to view the
+                                    preliminary water quality screening
+                                    based on available measurements.
+                                </p>
+                            </div>
+
+                        </article>
+
+                        <!-- Latest measurements -->
+
+                        <article class="report-panel">
+
+                            <h3>Latest Measurements</h3>
+
+                            <div
+                                class="report-measurement-list"
+                                id="reportLatestMeasurements"
+                            >
+
+                                <div class="report-measurement-item">
+                                    <span>Measurement data</span>
+                                    <strong>Not available</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </section>
+
+                    <!-- Export actions -->
+
+                    <section class="report-panel">
+
+                        <div class="report-section-title">
+                            <h2>Export & Print</h2>
+
+                            <p>
+                                Download the generated report or print
+                                a copy for documentation.
+                            </p>
+                        </div>
+
+                        <div class="report-export-actions">
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                id="exportReportCSV"
+                            >
+                                Export CSV
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                id="exportReportJSON"
+                            >
+                                Export JSON
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                id="printReport"
+                            >
+                                Print Report
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Scientific notice -->
+
+                    <div class="report-notice">
+
+                        <div class="report-notice-icon">
+
+                            <svg
+                                width="22"
+                                height="22"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M10.3 3.9 2.7 17.1A2 2 0 0 0 4.4 20h15.2a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>
+                                <path d="M12 9v4"></path>
+                                <path d="M12 17h.01"></path>
+                            </svg>
+
+                        </div>
+
+                        <div>
+                            <h3>Scientific Information</h3>
+
+                            <p>
+                                Reports provide statistical analysis and
+                                preliminary screening of available sensor
+                                measurements. These results do not certify
+                                drinking-water safety. Laboratory chemical
+                                and microbiological testing is required
+                                for a complete water safety assessment.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Footer -->
+
+                    <footer class="aquasense-footer" role="contentinfo">
+  <span class="footer-copy">© <span class="footer-year">2026</span> AquaSense</span>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <span class="footer-tagline" data-i18n="Intelligent Water Quality Monitoring">Intelligent Water Quality Monitoring</span>
+</footer>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    
+
+    <!-- Shared Components -->
+
+    <script type="module" src="../js/components/sidebar.js"></script>
+    <script type="module" src="../js/components/header.js"></script>
+
+    <!-- Reports Page -->
+
+    <script type="module" src="../js/pages/reports.js"></script>
+
+    <script src="../js/i18n.js"></script>
+</body>
+</html>

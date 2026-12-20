@@ -1,0 +1,558 @@
+
+/* =========================================================
+   AQUASENSE — RESPONSIVE DESIGN
+   Desktop, Laptop, Tablet and Mobile
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. LARGE DESKTOP (1600px and above)
+   --------------------------------------------------------- */
+
+@media (min-width: 1600px) {
+
+    :root {
+        --page-padding: 36px;
+    }
+
+    .page-container {
+        max-width: var(--content-max-width, 1800px);
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .dashboard-grid {
+        gap: 22px;
+    }
+
+    .sensor-card {
+        padding: 25px;
+    }
+
+    .chart-container {
+        height: 320px;
+    }
+}
+
+/* ---------------------------------------------------------
+   2. LAPTOP AND SMALL DESKTOP (1200px – 1599px)
+   --------------------------------------------------------- */
+
+@media (max-width: 1599px) {
+
+    .content-grid {
+        gap: 18px;
+    }
+
+    .dashboard-grid {
+        gap: 18px;
+    }
+
+    .sensor-card {
+        padding: 19px;
+    }
+
+    .sensor-value {
+        font-size: 29px;
+    }
+
+    .chart-container {
+        height: 270px;
+    }
+}
+
+/* ---------------------------------------------------------
+   3. TABLET LANDSCAPE (992px – 1199px)
+   --------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+
+    :root {
+        --page-padding: 22px;
+    }
+
+    .sidebar {
+        width: var(--sidebar-collapsed-width, 80px);
+    }
+
+    .main-content {
+        margin-left: var(--sidebar-collapsed-width, 80px);
+    }
+
+    .sidebar .sidebar-brand-text,
+    .sidebar .sidebar-link-text,
+    .sidebar .sidebar-section-title,
+    .sidebar .sidebar-footer-text {
+        display: none;
+    }
+
+    .sidebar .sidebar-brand {
+        justify-content: center;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .sidebar .sidebar-link {
+        justify-content: center;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .sidebar .sidebar-link-icon {
+        margin: 0;
+    }
+
+    .content-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sensor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-split {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+}
+
+/* ---------------------------------------------------------
+   4. TABLET PORTRAIT (768px – 991px)
+   --------------------------------------------------------- */
+
+@media (max-width: 991px) {
+
+    :root {
+        --page-padding: 20px;
+        --header-height: 68px;
+    }
+
+    .sidebar {
+        width: var(--sidebar-width, 260px);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1001;
+    }
+
+    .sidebar.mobile-open,
+    .sidebar-mobile-visible .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar .sidebar-brand-text,
+    .sidebar .sidebar-link-text,
+    .sidebar .sidebar-section-title,
+    .sidebar .sidebar-footer-text {
+        display: initial;
+    }
+
+    .sidebar .sidebar-brand {
+        justify-content: flex-start;
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+
+    .sidebar .sidebar-link {
+        justify-content: flex-start;
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .sidebar .sidebar-link-icon {
+        margin-right: 10px;
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .header {
+        left: 0;
+    }
+
+    .app.sidebar-collapsed .sidebar {
+        width: var(--sidebar-width, 260px);
+    }
+
+    .app.sidebar-collapsed .main-content {
+        margin-left: 0;
+    }
+
+    .app.sidebar-collapsed .sidebar .sidebar-brand-text,
+    .app.sidebar-collapsed .sidebar .sidebar-link-text,
+    .app.sidebar-collapsed .sidebar .sidebar-section-title,
+    .app.sidebar-collapsed .sidebar .sidebar-footer-text {
+        display: initial;
+    }
+
+    .app.sidebar-collapsed .sidebar .sidebar-link {
+        justify-content: flex-start;
+    }
+
+    .app.sidebar-collapsed .sidebar .sidebar-brand {
+        justify-content: flex-start;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .page-heading-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .content-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sensor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: none;
+        background: rgba(0, 0, 0, 0.58);
+        backdrop-filter: blur(3px);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+}
+
+/* ---------------------------------------------------------
+   5. LARGE MOBILE (576px – 767px)
+   --------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+    :root {
+        --page-padding: 17px;
+        --header-height: 64px;
+    }
+
+    .header,
+    .topbar {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .main-content {
+        min-width: 0;
+    }
+
+    .page-container {
+        padding: 0 var(--page-padding) 24px;
+    }
+
+    .page-content {
+        padding-top: 20px;
+    }
+
+    .page-heading {
+        margin-bottom: 21px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .page-heading p {
+        font-size: 12px;
+    }
+
+    .content-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .sensor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .content-split {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card,
+    .chart-card {
+        padding: 16px;
+    }
+
+    .sensor-card {
+        padding: 15px;
+    }
+
+    .sensor-value {
+        font-size: 25px;
+    }
+
+    .sensor-card-label {
+        font-size: 11px;
+    }
+
+    .chart-container {
+        height: 230px;
+    }
+
+    .header-search {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+
+    .table-container {
+        margin-right: -2px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .device-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------------------------------------------------------
+   6. SMALL MOBILE (480px – 575px)
+   --------------------------------------------------------- */
+
+@media (max-width: 575px) {
+
+    :root {
+        --page-padding: 14px;
+    }
+
+    .header,
+    .topbar {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .page-container {
+        padding-right: var(--page-padding);
+        padding-left: var(--page-padding);
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .page-heading-actions {
+        align-items: stretch;
+    }
+
+    .page-heading-actions .btn {
+        flex: 1;
+    }
+
+    .content-grid,
+    .dashboard-grid,
+    .sensor-grid,
+    .device-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .sensor-card {
+        padding: 17px;
+    }
+
+    .sensor-value {
+        font-size: 29px;
+    }
+
+    .card-header {
+        flex-wrap: wrap;
+    }
+
+    .chart-header {
+        gap: 12px;
+    }
+
+    .chart-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .chart-container {
+        height: 220px;
+    }
+
+    .card-footer {
+        flex-wrap: wrap;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table {
+        min-width: 600px;
+    }
+
+    .device-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .modal {
+        width: 100%;
+    }
+
+    .modal-footer .btn {
+        flex: 1;
+    }
+}
+
+/* ---------------------------------------------------------
+   7. EXTRA SMALL MOBILE (360px and below)
+   --------------------------------------------------------- */
+
+@media (max-width: 360px) {
+
+    :root {
+        --page-padding: 11px;
+    }
+
+    .page-heading h1 {
+        font-size: 19px;
+    }
+
+    .sensor-value {
+        font-size: 25px;
+    }
+
+    .sensor-unit {
+        font-size: 11px;
+    }
+
+    .card,
+    .chart-card {
+        padding: 13px;
+    }
+
+    .btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .chart-container {
+        height: 190px;
+    }
+
+    .device-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------------------------------------------------------
+   8. LANDSCAPE MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 767px) and (orientation: landscape) {
+
+    .chart-container {
+        height: 220px;
+    }
+
+    .sidebar {
+        overflow-y: auto;
+    }
+}
+
+/* ---------------------------------------------------------
+   9. TOUCH DEVICES
+   --------------------------------------------------------- */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .btn,
+    .sidebar-link,
+    .tab,
+    .pagination-item,
+    .dropdown-item {
+        min-height: 42px;
+    }
+
+    .sensor-card:hover,
+    .card-hover:hover,
+    .device-card:hover {
+        transform: none;
+    }
+
+    .tooltip:hover .tooltip-text {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* ---------------------------------------------------------
+   10. PRINT LAYOUT
+   --------------------------------------------------------- */
+
+@media print {
+
+    .sidebar,
+    .header,
+    .topbar,
+    .sidebar-overlay,
+    .page-heading-actions,
+    .btn,
+    .chart-actions,
+    .pagination {
+        display: none !important;
+    }
+
+    .main-content {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .page-container {
+        max-width: none !important;
+        padding: 0 !important;
+    }
+
+    .card,
+    .sensor-card,
+    .chart-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+
+    body {
+        color: #111 !important;
+        background: #fff !important;
+    }
+}

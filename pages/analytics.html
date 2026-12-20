@@ -1,0 +1,1728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="AquaSense Analytics - Professional water quality data analysis and sensor intelligence.">
+
+    <meta name="theme-color" content="#081525">
+
+    <title>Analytics | AquaSense</title>
+
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+    <!-- GLOBAL STYLES -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/analytics.css">
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* =====================================================
+           AQUASENSE PROFESSIONAL ANALYTICS
+        ===================================================== */
+
+        .analytics-page {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding-bottom: 25px;
+        }
+
+        .analytics-page,
+        .analytics-page * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --an-bg: #091525;
+            --an-panel: #0d2033;
+            --an-panel-soft: #10283d;
+            --an-border: rgba(104, 165, 205, .17);
+            --an-text: #eaf4ff;
+            --an-muted: #8da5bd;
+            --an-cyan: #20d7c2;
+            --an-blue: #68a5ff;
+            --an-purple: #bd85ff;
+            --an-yellow: #f5c45e;
+        }
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .an-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .an-heading-left {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .an-eyebrow {
+            color: var(--an-cyan);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .an-heading h1 {
+            color: var(--an-text);
+            font-size: clamp(25px, 3vw, 32px);
+            font-weight: 800;
+            letter-spacing: -.8px;
+            margin: 0;
+        }
+
+        .an-heading p {
+            color: var(--an-muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+            max-width: 620px;
+        }
+
+        .an-heading-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .an-btn {
+            min-height: 43px;
+            padding: 0 17px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .an-btn-primary {
+            background: linear-gradient(135deg, #20d7c2, #0daebd);
+            color: #06202a;
+            border: 1px solid transparent;
+        }
+
+        .an-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 22px rgba(32, 215, 194, .18);
+        }
+
+        .an-btn-secondary {
+            background: #10283d;
+            color: var(--an-text);
+            border: 1px solid var(--an-border);
+        }
+
+        .an-btn-secondary:hover {
+            border-color: var(--an-cyan);
+            color: var(--an-cyan);
+        }
+
+        /* =====================================================
+           FILTER PANEL
+        ===================================================== */
+
+        .an-filter-panel {
+            padding: 21px 23px;
+            border: 1px solid var(--an-border);
+            border-radius: 17px;
+            background:
+                radial-gradient(circle at 95% 0%, rgba(32, 215, 194, .07), transparent 35%),
+                linear-gradient(135deg, #10263b, #0c1c2e);
+        }
+
+        .an-filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 19px;
+        }
+
+        .an-filter-header h2 {
+            color: var(--an-text);
+            font-size: 15px;
+            margin: 0 0 5px;
+        }
+
+        .an-filter-header p {
+            color: var(--an-muted);
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .an-filter-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            background: rgba(32, 215, 194, .10);
+            color: var(--an-cyan);
+            font-size: 19px;
+        }
+
+        .an-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+            gap: 13px;
+            align-items: end;
+        }
+
+        .an-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .an-field label {
+            color: #a8bdd1;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .an-field input,
+        .an-field select {
+            width: 100%;
+            height: 43px;
+            padding: 0 12px;
+            border-radius: 9px;
+            border: 1px solid var(--an-border);
+            background: #091a2c;
+            color: var(--an-text);
+            font-size: 12px;
+            outline: none;
+        }
+
+        .an-field input:focus,
+        .an-field select:focus {
+            border-color: var(--an-cyan);
+            box-shadow: 0 0 0 3px rgba(32, 215, 194, .08);
+        }
+
+        /* =====================================================
+           DATA STATUS
+        ===================================================== */
+
+        .analytics-data-status {
+            min-height: 42px;
+            padding: 12px 15px;
+            border: 1px solid var(--an-border);
+            border-radius: 10px;
+            background: rgba(13, 32, 51, .8);
+            color: var(--an-muted);
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .an-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--an-cyan);
+            box-shadow: 0 0 10px rgba(32, 215, 194, .7);
+            flex-shrink: 0;
+        }
+
+        /* =====================================================
+           SECTION HEADINGS
+        ===================================================== */
+
+        .an-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .an-section-header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .an-section-header h2 {
+            color: var(--an-text);
+            font-size: 18px;
+            margin: 0 0 5px;
+            letter-spacing: -.3px;
+        }
+
+        .an-section-header p {
+            color: var(--an-muted);
+            font-size: 11px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .an-section-tag {
+            padding: 7px 11px;
+            border-radius: 8px;
+            color: var(--an-cyan);
+            background: rgba(32, 215, 194, .08);
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* =====================================================
+           SUMMARY CARDS
+        ===================================================== */
+
+        .an-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .an-summary-card {
+            min-width: 0;
+            position: relative;
+            overflow: hidden;
+            padding: 18px;
+            border-radius: 15px;
+            border: 1px solid var(--an-border);
+            background: linear-gradient(145deg, #112940, #0b1d30);
+        }
+
+        .an-summary-card::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            right: -40px;
+            top: -48px;
+            border-radius: 50%;
+            background: var(--metric-glow, rgba(32, 215, 194, .08));
+        }
+
+        .an-summary-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .an-summary-label {
+            color: #a3b8cc;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .an-summary-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: var(--metric-bg);
+            color: var(--metric-color);
+            font-size: 17px;
+        }
+
+        .an-summary-value {
+            display: block;
+            margin-top: 17px;
+            color: var(--an-text);
+            font-size: clamp(20px, 2vw, 27px);
+            font-weight: 800;
+            letter-spacing: -.8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .an-summary-unit {
+            color: #a2b8cc;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0;
+        }
+
+        .an-summary-description {
+            display: block;
+            margin-top: 7px;
+            color: var(--an-muted);
+            font-size: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .an-summary-bottom {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 15px;
+            color: var(--metric-color);
+            font-size: 10px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .an-mini-line {
+            width: 100%;
+            height: 25px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =====================================================
+           FOUR INDIVIDUAL CHARTS
+        ===================================================== */
+
+        .an-chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .an-chart-card {
+            min-width: 0;
+            padding: 19px;
+            border-radius: 16px;
+            border: 1px solid var(--an-border);
+            background: linear-gradient(145deg, #10263b, #0b1c2e);
+            transition: border-color .2s ease, transform .2s ease;
+        }
+
+        .an-chart-card:hover {
+            border-color: rgba(32, 215, 194, .35);
+            transform: translateY(-2px);
+        }
+
+        .an-chart-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .an-chart-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .an-chart-icon {
+            width: 39px;
+            height: 39px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            font-size: 18px;
+        }
+
+        .an-chart-title h3 {
+            color: var(--an-text);
+            font-size: 14px;
+            margin: 0 0 5px;
+        }
+
+        .an-chart-title p {
+            color: var(--an-muted);
+            font-size: 10px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .an-chart-unit {
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .an-temperature .an-chart-icon,
+        .an-temperature .an-chart-unit {
+            color: var(--an-cyan);
+            background: rgba(32, 215, 194, .10);
+        }
+
+        .an-tds .an-chart-icon,
+        .an-tds .an-chart-unit {
+            color: var(--an-blue);
+            background: rgba(104, 165, 255, .10);
+        }
+
+        .an-ec .an-chart-icon,
+        .an-ec .an-chart-unit {
+            color: var(--an-purple);
+            background: rgba(189, 133, 255, .10);
+        }
+
+        .an-turbidity .an-chart-icon,
+        .an-turbidity .an-chart-unit {
+            color: var(--an-yellow);
+            background: rgba(245, 196, 94, .10);
+        }
+
+        .an-chart-value {
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            margin: 3px 0 15px 50px;
+        }
+
+        .an-chart-value strong {
+            color: var(--an-text);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .an-chart-value span {
+            color: var(--an-muted);
+            font-size: 10px;
+        }
+
+        .an-chart-wrapper {
+            position: relative;
+            height: 235px;
+            width: 100%;
+        }
+
+        .an-chart-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 13px;
+            margin-top: 12px;
+            border-top: 1px solid rgba(104, 165, 205, .11);
+            color: var(--an-muted);
+            font-size: 10px;
+        }
+
+        .an-chart-footer strong {
+            color: #bcd0e2;
+            font-weight: 700;
+        }
+
+        /* =====================================================
+           QUALITY PANEL
+        ===================================================== */
+
+        .an-quality-panel {
+            padding: 22px;
+            border-radius: 17px;
+            border: 1px solid var(--an-border);
+            background:
+                radial-gradient(circle at 100% 0%, rgba(32, 215, 194, .07), transparent 35%),
+                linear-gradient(145deg, #10283d, #0c1e31);
+        }
+
+        .an-quality-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 23px;
+            align-items: center;
+        }
+
+        .an-quality-main {
+            padding: 18px;
+            border: 1px solid rgba(32, 215, 194, .22);
+            border-radius: 14px;
+            background: rgba(32, 215, 194, .055);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-height: 116px;
+        }
+
+        .an-quality-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            background: rgba(32, 215, 194, .14);
+            display: grid;
+            place-items: center;
+            color: var(--an-cyan);
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .an-quality-main h3 {
+            color: var(--an-text);
+            font-size: 16px;
+            margin: 0 0 7px;
+        }
+
+        .an-quality-main p {
+            color: var(--an-muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .an-quality-values {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .an-quality-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px;
+            border: 1px solid var(--an-border);
+            border-radius: 11px;
+            background: rgba(7, 22, 37, .4);
+        }
+
+        .an-quality-row span {
+            color: var(--an-muted);
+            font-size: 11px;
+        }
+
+        .an-quality-row strong {
+            color: var(--an-text);
+            font-size: 12px;
+        }
+
+        /* =====================================================
+           STATISTICS TABLE
+        ===================================================== */
+
+        .an-table-card {
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--an-border);
+            background: linear-gradient(145deg, #10263b, #0b1c2e);
+        }
+
+        .an-table-header {
+            margin-bottom: 17px;
+        }
+
+        .an-table-header h3 {
+            color: var(--an-text);
+            font-size: 15px;
+            margin: 0 0 5px;
+        }
+
+        .an-table-header p {
+            color: var(--an-muted);
+            font-size: 10px;
+            margin: 0;
+        }
+
+        .an-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .analytics-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 560px;
+        }
+
+        .analytics-table th,
+        .analytics-table td {
+            padding: 14px 13px;
+            border-bottom: 1px solid rgba(104, 165, 205, .12);
+            white-space: nowrap;
+            font-size: 11px;
+        }
+
+        .analytics-table th {
+            background: rgba(32, 215, 194, .055);
+            color: #9db5ca;
+            font-weight: 700;
+        }
+
+        .analytics-table td {
+            color: #d5e5f3;
+        }
+
+        .analytics-table tbody tr:hover {
+            background: rgba(32, 215, 194, .035);
+        }
+
+        .analytics-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* =====================================================
+           AGGREGATED TREND
+        ===================================================== */
+
+        .an-aggregate-card {
+            padding: 21px;
+            border: 1px solid var(--an-border);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #10263b, #0b1c2e);
+        }
+
+        .an-aggregate-chart {
+            position: relative;
+            width: 100%;
+            height: 310px;
+        }
+
+        /* =====================================================
+           INSIGHTS
+        ===================================================== */
+
+        .analytics-insight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .analytics-insight-card {
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid var(--an-border);
+            background: linear-gradient(145deg, #10263b, #0b1c2e);
+            min-width: 0;
+        }
+
+        .analytics-insight-card h3 {
+            color: var(--an-text);
+            font-size: 13px;
+            margin: 0 0 10px;
+        }
+
+        .analytics-insight-card p {
+            color: var(--an-muted);
+            font-size: 11px;
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        /* =====================================================
+           SCIENTIFIC NOTE
+        ===================================================== */
+
+        .an-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(104, 165, 255, .18);
+            background: rgba(104, 165, 255, .055);
+            color: #9fb5ca;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .an-note-icon {
+            width: 25px;
+            height: 25px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: rgba(104, 165, 255, .13);
+            color: var(--an-blue);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .analytics-page .dashboard-footer {
+            padding-top: 19px;
+            border-top: 1px solid var(--an-border);
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+            .an-summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .an-filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 850px) {
+            .an-quality-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .an-chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-insight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .an-chart-wrapper {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .an-summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .an-filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .an-heading-actions {
+                width: 100%;
+            }
+
+            .an-heading-actions .an-btn {
+                flex: 1;
+            }
+
+            .an-quality-main {
+                align-items: flex-start;
+            }
+
+            .an-chart-card {
+                padding: 15px;
+            }
+
+            .an-chart-wrapper {
+                height: 220px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../css/premium-refresh.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <div class="page-container">
+
+            <section class="page-content analytics-page">
+
+                <!-- =========================================
+                     PAGE HEADING
+                ========================================== -->
+
+                <header class="an-heading">
+
+                    <div class="an-heading-left">
+
+                        <span class="an-eyebrow">
+                            AQUASENSE / INTELLIGENCE CENTER
+                        </span>
+
+                        <h1>Analytics & Insights</h1>
+
+                        <p>
+                            Advanced analysis of water quality parameters,
+                            historical measurements, statistical trends
+                            and sensor performance.
+                        </p>
+
+                    </div>
+
+                    <div class="an-heading-actions">
+
+                        <button
+                            type="button"
+                            class="an-btn an-btn-secondary"
+                            id="exportAnalyticsCSV"
+                        >
+                            <span>↓</span>
+                            Export CSV
+                        </button>
+
+                    </div>
+
+                </header>
+
+
+                <!-- =========================================
+                     FILTERS
+                ========================================== -->
+
+                <section class="an-filter-panel">
+
+                    <div class="an-filter-header">
+
+                        <div>
+                            <h2>Analysis Configuration</h2>
+
+                            <p>
+                                Configure the measurement period
+                                and analysis interval.
+                            </p>
+                        </div>
+
+                        <div class="an-filter-icon">⌁</div>
+
+                    </div>
+
+                    <div class="an-filter-grid">
+
+                        <div class="an-field">
+
+                            <label for="analyticsStartDate">
+                                Start Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="analyticsStartDate"
+                            >
+
+                        </div>
+
+                        <div class="an-field">
+
+                            <label for="analyticsEndDate">
+                                End Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="analyticsEndDate"
+                            >
+
+                        </div>
+
+                        <div class="an-field">
+
+                            <label for="analyticsInterval">
+                                Aggregation Interval
+                            </label>
+
+                            <select id="analyticsInterval">
+                                <option value="hour">Hourly</option>
+                                <option value="day" selected>Daily</option>
+                                <option value="week">Weekly</option>
+                                <option value="month">Monthly</option>
+                            </select>
+
+                        </div>
+
+                        <div>
+                            <button
+                                type="button"
+                                class="an-btn an-btn-primary"
+                                id="applyAnalyticsFilter"
+                            >
+                                Apply Filters
+                                <span>→</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     DATA STATUS
+                ========================================== -->
+
+                <div
+                    class="analytics-data-status"
+                    id="analyticsDataStatus"
+                    role="status"
+                    aria-live="polite"
+                >
+                    <span class="an-status-dot"></span>
+                    Waiting for analytics data...
+                </div>
+
+
+                <!-- =========================================
+                     SUMMARY CARDS
+                ========================================== -->
+
+                <section class="an-section">
+
+                    <div class="an-section-header">
+
+                        <div>
+                            <h2>Performance Overview</h2>
+
+                            <p>
+                                Key indicators from the selected measurement period.
+                            </p>
+                        </div>
+
+                        <span class="an-section-tag">
+                            DATA SUMMARY
+                        </span>
+
+                    </div>
+
+                    <div class="an-summary-grid">
+
+                        <!-- TOTAL MEASUREMENTS -->
+
+                        <article class="an-summary-card"
+                            style="--metric-color:#20d7c2;--metric-bg:rgba(32,215,194,.12);--metric-glow:rgba(32,215,194,.08);">
+
+                            <div class="an-summary-top">
+                                <span class="an-summary-label">
+                                    Total Measurements
+                                </span>
+
+                                <span class="an-summary-icon">▦</span>
+                            </div>
+
+                            <strong
+                                class="an-summary-value"
+                                id="analyticsTotalMeasurements"
+                            >
+                                —
+                            </strong>
+
+                            <small class="an-summary-description">
+                                Recorded sensor observations
+                            </small>
+
+                            <div class="an-summary-bottom">
+                                <span>●</span>
+                                Selected time period
+                            </div>
+
+                        </article>
+
+
+                        <!-- TEMPERATURE -->
+
+                        <article class="an-summary-card"
+                            style="--metric-color:#20d7c2;--metric-bg:rgba(32,215,194,.12);--metric-glow:rgba(32,215,194,.08);">
+
+                            <div class="an-summary-top">
+                                <span class="an-summary-label">
+                                    Average Temperature
+                                </span>
+
+                                <span class="an-summary-icon">♨</span>
+                            </div>
+
+                            <strong class="an-summary-value">
+                                <span id="analyticsAverageTemperature">—</span>
+                                <span class="an-summary-unit">°C</span>
+                            </strong>
+
+                            <small class="an-summary-description">
+                                Water temperature
+                            </small>
+
+                            <div class="an-summary-bottom">
+                                <span>●</span>
+                                DS18B20 sensor
+                            </div>
+
+                        </article>
+
+
+                        <!-- TDS -->
+
+                        <article class="an-summary-card"
+                            style="--metric-color:#68a5ff;--metric-bg:rgba(104,165,255,.12);--metric-glow:rgba(104,165,255,.08);">
+
+                            <div class="an-summary-top">
+                                <span class="an-summary-label">
+                                    Average TDS
+                                </span>
+
+                                <span class="an-summary-icon">◇</span>
+                            </div>
+
+                            <strong class="an-summary-value">
+                                <span id="analyticsAverageTDS">—</span>
+                                <span class="an-summary-unit">ppm</span>
+                            </strong>
+
+                            <small class="an-summary-description">
+                                Total dissolved solids
+                            </small>
+
+                            <div class="an-summary-bottom">
+                                <span>●</span>
+                                TDS sensor
+                            </div>
+
+                        </article>
+
+
+                        <!-- TURBIDITY -->
+
+                        <article class="an-summary-card"
+                            style="--metric-color:#f5c45e;--metric-bg:rgba(245,196,94,.12);--metric-glow:rgba(245,196,94,.08);">
+
+                            <div class="an-summary-top">
+                                <span class="an-summary-label">
+                                    Average Turbidity
+                                </span>
+
+                                <span class="an-summary-icon">✣</span>
+                            </div>
+
+                            <strong class="an-summary-value">
+                                <span id="analyticsAverageTurbidity">—</span>
+                                <span class="an-summary-unit">value</span>
+                            </strong>
+
+                            <small class="an-summary-description">
+                                Sensor readings
+                            </small>
+
+                            <div class="an-summary-bottom">
+                                <span>●</span>
+                                Turbidity sensor
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     LATEST MEASUREMENT
+                ========================================== -->
+
+                <section class="an-quality-panel">
+
+                    <div class="an-section-header"
+                        style="margin-bottom:18px;">
+
+                        <div>
+                            <h2>Latest Measurement</h2>
+
+                            <p>
+                                Most recent recorded sensor information.
+                            </p>
+                        </div>
+
+                        <span class="an-section-tag">
+                            LATEST DATA
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="analyticsLastMeasurement"
+                        style="
+                            color:#c0d3e5;
+                            font-size:12px;
+                            line-height:1.8;
+                        "
+                    >
+                        No measurement available.
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     FOUR INDIVIDUAL SENSOR CHARTS
+                ========================================== -->
+
+                <section class="an-section">
+
+                    <div class="an-section-header">
+
+                        <div>
+                            <h2>Parameter Trends</h2>
+
+                            <p>
+                                Independent historical charts for each
+                                water quality measurement.
+                            </p>
+                        </div>
+
+                        <span class="an-section-tag">
+                            4 SENSOR ANALYSES
+                        </span>
+
+                    </div>
+
+
+                    <div class="an-chart-grid">
+
+                        <!-- TEMPERATURE CHART -->
+
+                        <article class="an-chart-card an-temperature">
+
+                            <div class="an-chart-header">
+
+                                <div class="an-chart-title">
+
+                                    <div class="an-chart-icon">
+                                        ♨
+                                    </div>
+
+                                    <div>
+                                        <h3>Temperature Trend</h3>
+
+                                        <p>
+                                            Water temperature changes over time
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <span class="an-chart-unit">
+                                    °C
+                                </span>
+
+                            </div>
+
+                            <div class="an-chart-value">
+                                <strong id="analyticsTemperatureCurrent">—</strong>
+                                <span>Latest Recorded temperature</span>
+                            </div>
+
+                            <div class="an-chart-wrapper">
+                                <canvas
+                                    id="analytics-temperature-chart"
+                                    role="img"
+                                    aria-label="Temperature trend chart"
+                                ></canvas>
+                            </div>
+
+                            <div class="an-chart-footer">
+                                <span>Temperature history</span>
+                                <strong>°C</strong>
+                            </div>
+
+                        </article>
+
+
+                        <!-- TDS CHART -->
+
+                        <article class="an-chart-card an-tds">
+
+                            <div class="an-chart-header">
+
+                                <div class="an-chart-title">
+
+                                    <div class="an-chart-icon">
+                                        ◇
+                                    </div>
+
+                                    <div>
+                                        <h3>TDS Trend</h3>
+
+                                        <p>
+                                            Total dissolved solids over time
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <span class="an-chart-unit">
+                                    ppm
+                                </span>
+
+                            </div>
+
+                            <div class="an-chart-value">
+                                <strong id="analyticsTDSCurrent">—</strong>
+                                <span>Latest Recorded TDS</span>
+                            </div>
+
+                            <div class="an-chart-wrapper">
+                                <canvas
+                                    id="analytics-tds-chart"
+                                    role="img"
+                                    aria-label="TDS trend chart"
+                                ></canvas>
+                            </div>
+
+                            <div class="an-chart-footer">
+                                <span>Dissolved solids history</span>
+                                <strong>ppm</strong>
+                            </div>
+
+                        </article>
+
+
+                        <!-- EC CHART -->
+
+                        <article class="an-chart-card an-ec">
+
+                            <div class="an-chart-header">
+
+                                <div class="an-chart-title">
+
+                                    <div class="an-chart-icon">
+                                        ϟ
+                                    </div>
+
+                                    <div>
+                                        <h3>Conductivity Trend</h3>
+
+                                        <p>
+                                            Electrical conductivity over time
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <span class="an-chart-unit">
+                                    µS/cm
+                                </span>
+
+                            </div>
+
+                            <div class="an-chart-value">
+                                <strong id="analyticsECCurrent">—</strong>
+                                <span>Latest Recorded EC</span>
+                            </div>
+
+                            <div class="an-chart-wrapper">
+                                <canvas
+                                    id="analytics-ec-chart"
+                                    role="img"
+                                    aria-label="Electrical conductivity trend chart"
+                                ></canvas>
+                            </div>
+
+                            <div class="an-chart-footer">
+                                <span>Estimated from TDS if no direct EC</span>
+                                <strong>µS/cm</strong>
+                            </div>
+
+                        </article>
+
+
+                        <!-- TURBIDITY CHART -->
+
+                        <article class="an-chart-card an-turbidity">
+
+                            <div class="an-chart-header">
+
+                                <div class="an-chart-title">
+
+                                    <div class="an-chart-icon">
+                                        ✣
+                                    </div>
+
+                                    <div>
+                                        <h3>Turbidity Trend</h3>
+
+                                        <p>
+                                            Calibrated water turbidity over time
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <span class="an-chart-unit">
+                                    value
+                                </span>
+
+                            </div>
+
+                            <div class="an-chart-value">
+                                <strong id="analyticsTurbidityCurrent">—</strong>
+                                <span>Latest Recorded turbidity</span>
+                            </div>
+
+                            <div class="an-chart-wrapper">
+                                <canvas
+                                    id="analytics-turbidity-chart"
+                                    role="img"
+                                    aria-label="Turbidity trend chart"
+                                ></canvas>
+                            </div>
+
+                            <div class="an-chart-footer">
+                                <span>Recorded readings</span>
+                                <strong>value</strong>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     WATER QUALITY INDICATOR
+                ========================================== -->
+
+                <section class="an-section">
+
+                    <div class="an-section-header">
+
+                        <div>
+                            <h2>Water Quality Assessment</h2>
+
+                            <p>
+                                Preliminary evaluation based on available
+                                sensor measurements.
+                            </p>
+                        </div>
+
+                        <span class="an-section-tag">
+                            SCREENING
+                        </span>
+
+                    </div>
+
+                    <div class="an-quality-panel">
+
+                        <div class="an-quality-layout">
+
+                            <div class="an-quality-main">
+
+                                <div class="an-quality-icon"
+                                    id="analyticsQualityIcon">
+                                    i
+                                </div>
+
+                                <div>
+                                    <h3 id="analyticsQualityTitle">
+                                        Awaiting analysis
+                                    </h3>
+
+                                    <p id="analyticsQualityMessage">
+                                        Quality assessment will be displayed
+                                        when sufficient calibrated measurements
+                                        are available.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="an-quality-values">
+
+                                <div class="an-quality-row">
+                                    <span>TDS</span>
+                                    <strong id="analyticsQualityTDS">—</strong>
+                                </div>
+
+                                <div class="an-quality-row">
+                                    <span>Turbidity</span>
+                                    <strong id="analyticsQualityTurbidity">—</strong>
+                                </div>
+
+                                <div class="an-quality-row">
+                                    <span>Temperature</span>
+                                    <strong id="analyticsQualityTemperature">—</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     AGGREGATED SENSOR TRENDS
+                ========================================== -->
+
+                <section class="an-section">
+
+                    <div class="an-section-header">
+
+                        <div>
+                            <h2>Aggregated Sensor Trends</h2>
+
+                            <p>
+                                Combined view of sensor trends for the
+                                selected aggregation interval.
+                            </p>
+                        </div>
+
+                        <span class="an-section-tag">
+                            COMPARATIVE ANALYSIS
+                        </span>
+
+                    </div>
+
+                    <article class="an-aggregate-card">
+
+                        <div class="an-chart-header">
+
+                            <div>
+                                <h3 style="color:var(--an-text);font-size:14px;margin:0 0 5px;">
+                                    Measurement Overview
+                                </h3>
+
+                                <p style="color:var(--an-muted);font-size:10px;margin:0;">
+                                    Aggregated measurements across the selected period
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="an-aggregate-chart">
+                            <canvas
+                                id="analyticsAggregationChart"
+                                role="img"
+                                aria-label="Aggregated sensor trends"
+                            ></canvas>
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =========================================
+                     STATISTICAL ANALYSIS
+                ========================================== -->
+
+                <section class="an-section">
+
+                    <div class="an-section-header">
+
+                        <div>
+                            <h2>Statistical Analysis</h2>
+
+                            <p>
+                                Detailed statistical characteristics
+                                of the recorded sensor values.
+                            </p>
+                        </div>
+
+                        <span class="an-section-tag">
+                            STATISTICS
+                        </span>
+
+                    </div>
+
+                    <div class="an-table-card">
+
+                        <div class="an-table-header">
+                            <h3>Sensor Statistics</h3>
+
+                            <p>
+                                Mean, median, minimum, maximum and
+                                standard deviation.
+                            </p>
+                        </div>
+
+                        <div
+                            class="an-table-wrapper"
+                            id="analyticsStatisticsTable"
+                        >
+
+                            <table class="analytics-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>PARAMETER</th>
+                                        <th>MEAN</th>
+                                        <th>MEDIAN</th>
+                                        <th>MINIMUM</th>
+                                        <th>MAXIMUM</th>
+                                        <th>STD. DEVIATION</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td colspan="6"
+                                            class="analytics-empty">
+                                            Waiting for statistical data...
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     TREND ANALYSIS
+                ========================================== -->
+
+                <section class="an-section">
+
+                    <div class="an-section-header">
+
+                        <div>
+                            <h2>Data Insights</h2>
+
+                            <p>
+                                Automatically generated observations
+                                from recorded sensor measurements.
+                            </p>
+                        </div>
+
+                        <span class="an-section-tag">
+                            INTELLIGENCE
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="analytics-insight-grid"
+                        id="analyticsTrends"
+                    >
+
+                        <article class="analytics-insight-card">
+                            <h3>Trend Analysis</h3>
+
+                            <p>
+                                Trend information will appear when
+                                sufficient measurements are available.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     CORRELATION ANALYSIS
+                ========================================== -->
+
+                <section class="an-section">
+
+                    <div class="an-section-header">
+
+                        <div>
+                            <h2>Sensor Correlation</h2>
+
+                            <p>
+                                Statistical relationships between
+                                different water quality parameters.
+                            </p>
+                        </div>
+
+                        <span class="an-section-tag">
+                            CORRELATION
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="analytics-insight-grid"
+                        id="analyticsCorrelations"
+                    >
+
+                        <article class="analytics-insight-card">
+                            <h3>Correlation Results</h3>
+
+                            <p>
+                                Correlation results will appear when
+                                sufficient paired measurements are available.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     SCIENTIFIC NOTE
+                ========================================== -->
+
+                <div class="an-note">
+
+                    <div class="an-note-icon">i</div>
+
+                    <div>
+                        <strong style="color:#dcecff;">
+                            Scientific interpretation
+                        </strong>
+
+                        <br>
+
+                        Statistical trends and correlations describe relationships within the recorded dataset. Correlation does not establish causation. Sensor-derived indicators support monitoring and should be interpreted alongside validated laboratory results.
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     FOOTER
+                ========================================== -->
+
+                <footer class="aquasense-footer" role="contentinfo">
+  <span class="footer-copy">© <span class="footer-year">2026</span> AquaSense</span>
+  <span class="footer-separator" aria-hidden="true">·</span>
+  <span class="footer-tagline" data-i18n="Intelligent Water Quality Monitoring">Intelligent Water Quality Monitoring</span>
+</footer>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================
+     SHARED COMPONENTS
+========================================== -->
+
+<script type="module" src="../js/components/sidebar.js"></script>
+
+<script type="module" src="../js/components/header.js"></script>
+
+
+<!-- =========================================
+     ANALYTICS JAVASCRIPT
+========================================== -->
+
+<script type="module" src="../js/pages/analytics.js"></script>
+
+    <script src="../js/i18n.js"></script>
+</body>
+</html>

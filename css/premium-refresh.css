@@ -1,0 +1,69 @@
+
+/* AquaSense refined visual system — shared by all application pages */
+.main-content{
+  background:
+    radial-gradient(ellipse at 88% 2%,rgba(32,197,213,.065),transparent 31%),
+    radial-gradient(ellipse at 6% 84%,rgba(123,140,255,.045),transparent 34%),
+    var(--bg-main);
+}
+body[data-page="overview.html"] .main-content{background:radial-gradient(ellipse at 85% 0%,rgba(32,197,213,.105),transparent 35%),radial-gradient(ellipse at 0% 65%,rgba(56,217,197,.055),transparent 32%),var(--bg-main)}
+body[data-page="live-monitoring.html"] .main-content{background:radial-gradient(ellipse at 90% 0%,rgba(32,197,213,.105),transparent 34%),radial-gradient(ellipse at 4% 88%,rgba(75,167,245,.06),transparent 34%),var(--bg-main)}
+body[data-page="analytics.html"] .main-content{background:radial-gradient(ellipse at 88% 0%,rgba(167,139,250,.105),transparent 34%),radial-gradient(ellipse at 4% 90%,rgba(75,167,245,.05),transparent 33%),var(--bg-main)}
+body[data-page="history.html"] .main-content{background:radial-gradient(ellipse at 88% 0%,rgba(75,167,245,.10),transparent 34%),var(--bg-main)}
+body[data-page="water-quality.html"] .main-content{background:radial-gradient(ellipse at 88% 0%,rgba(56,217,197,.10),transparent 36%),radial-gradient(ellipse at 5% 90%,rgba(32,197,213,.05),transparent 34%),var(--bg-main)}
+body[data-page="reports.html"] .main-content{background:radial-gradient(ellipse at 88% 0%,rgba(243,182,76,.08),transparent 34%),var(--bg-main)}
+body[data-page="devices.html"] .main-content{background:radial-gradient(ellipse at 88% 0%,rgba(32,197,213,.09),transparent 34%),var(--bg-main)}
+body[data-page="settings.html"] .main-content{background:radial-gradient(ellipse at 88% 0%,rgba(167,139,250,.09),transparent 34%),var(--bg-main)}
+.page-container{position:relative}
+.page-content{gap:25px}
+.page-heading,.water-quality-heading,.lm-heading{position:relative}
+.page-title,.page-heading h1,.water-quality-heading h1,.lm-heading h1{letter-spacing:-.8px}
+.page-description,.page-heading p{max-width:760px;line-height:1.75}
+.card,.panel,.stat-card,.analytics-card,.history-card,.report-card,.device-card,.settings-card{
+  transition:border-color .22s ease,background .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.card:hover,.panel:hover,.stat-card:hover,.analytics-card:hover,.history-card:hover,.report-card:hover,.device-card:hover,.settings-card:hover{
+  border-color:var(--card-border-hover);
+  box-shadow:0 12px 30px rgba(0,0,0,.13);
+}
+button,a,input,select,textarea{outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid rgba(32,197,213,.75);
+}
+.header{box-shadow:0 8px 28px rgba(0,0,0,.08)}
+.header-right{gap:13px}
+.sidebar-link{transition:background .18s ease,color .18s ease,transform .18s ease}
+.sidebar-link:hover{transform:translateX(2px)}
+.quality-sensor-card,.quality-parameter-card,.quality-assessment-card{
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.quality-sensor-card:hover,.quality-parameter-card:hover,.quality-assessment-card:hover{
+  transform:translateY(-2px);border-color:var(--card-border-hover);box-shadow:0 12px 28px rgba(0,0,0,.12)
+}
+.as-lab{margin-top:22px}
+.as-lab-hero{box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.as-dataset-grid .as-stat-card{background:linear-gradient(145deg,var(--card-bg),rgba(20,34,56,.74))}
+.as-lab-section-head{scroll-margin-top:90px}
+.as-input-field input,.as-model-select-label select{transition:border-color .18s ease,box-shadow .18s ease}
+.as-input-field input:focus,.as-model-select-label select:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px rgba(32,197,213,.12)}
+.as-feature-option:hover{border-color:rgba(32,197,213,.42)}
+.as-prediction-result{animation:asResultIn .28s ease both}
+@keyframes asResultIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){
+ .page-container{padding:18px}
+ .page-content{gap:20px}
+ .header-right{gap:8px}
+}
+
+/* Shared single-line footer: same markup and appearance on every page */
+.aquasense-footer{
+  width:100%;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:center;
+  flex-wrap:nowrap;gap:10px;text-align:center;padding:10px 20px;margin-top:12px;
+  border-top:1px solid var(--border-color,rgba(148,163,184,.16));
+  background:transparent;color:var(--text-muted,#91a2b8);font-size:12px;line-height:1.35;
+  white-space:nowrap;overflow:hidden;
+}
+.aquasense-footer .footer-copy{font-weight:600;color:var(--text-primary,#dce8f6)}
+.aquasense-footer .footer-tagline{color:var(--text-muted,#91a2b8)}
+.aquasense-footer .footer-separator{opacity:.65}
+@media(max-width:600px){.aquasense-footer{gap:6px;padding:9px 8px;margin-top:12px;font-size:10px}}
